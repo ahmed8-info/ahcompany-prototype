@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AH Company – Klimaatbeheersing, Airconditioning, CV Installatie, Onderhoud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #234982;
+      --color-secondary: #678FD5;
+      --title-font-color: #0A2540;
+      --tertiary-color: #F4F7FB;
+      --section-offwhite: #F8F9FA;
+      --color-white: #FFFFFF;
+      --color-body: #7B8893;
+      --soft-white: #F5F5F7;
+      --star-gold: #F2B827;
+      --dark-card: rgba(0, 0, 0, 0.2);
+      --border-hairline-light: rgba(255, 255, 255, 0.12);
+      --content-width: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Manrope", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--color-body);
+      background-color: var(--color-white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h2.section-h2 {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.1em;
+      letter-spacing: -1.25px;
+      color: var(--title-font-color);
+      margin-bottom: 20px;
+      padding-bottom: 5px;
+      text-align: center;
+    }
+    .dark-bg h2.section-h2 { color: var(--color-white); }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      background: var(--color-secondary);
+      color: var(--color-white);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn-main:hover {
+      background: var(--color-primary);
+      box-shadow: 2px 2px 20px 0 rgba(29, 29, 31, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-primary-dark {
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+    .btn-primary-dark:hover {
+      background: var(--title-font-color);
+    }
+
+    /* =============================================
+       TOP UTILITY BAR & MAIN HEADER (CoolAir 1:1)
+       ============================================= */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    .site-header.sticky-header-on {
+      position: fixed;
+    }
+    .top-utility-bar {
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 42px;
+      gap: 16px;
+    }
+    .utility-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .utility-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+    .utility-item:first-child { padding-left: 0; }
+    .utility-item:last-child { border-right: none; }
+    .utility-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.9; }
+    .utility-socials {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .utility-socials a {
+      color: #FFFFFF;
+      opacity: 0.88;
+      display: inline-flex;
+      align-items: center;
+      transition: opacity 0.2s;
+    }
+    .utility-socials a:hover { opacity: 1; color: var(--color-secondary); }
+
+    .main-header-bar {
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+    .site-header.sticky-header-on .main-header-bar {
+      background: var(--color-white);
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.051);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+
+    /* AH Company Wave Logo (Exact CoolAir Aesthetic) */
+    .ah-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+      color: var(--color-white);
+      transition: color 0.25s;
+    }
+    .site-header.sticky-header-on .ah-logo { color: var(--title-font-color); }
+    .ah-logo svg path { transition: stroke 0.25s; }
+    .site-header.sticky-header-on .ah-logo svg path.wave-main { stroke: var(--color-primary); }
+    .site-header.sticky-header-on .ah-logo svg path.wave-accent { stroke: var(--color-secondary); }
+
+    /* Custom Menu Items Kept Exactly As Requested */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-white);
+      padding: 8px 0;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--color-secondary); }
+    .site-header.sticky-header-on .nav-link { color: var(--title-font-color); }
+    .site-header.sticky-header-on .nav-link:hover { color: var(--color-secondary); }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+    }
+    .site-header.sticky-header-on .mobile-menu-btn {
+      color: var(--title-font-color);
+      border-color: #E2E8F0;
+      background: #F8F9FA;
+    }
+
+    /* =============================================
+       SECTION 0: HERO SLIDER (CoolAir 1:1)
+       ============================================= */
+    .rt-slider {
+      position: relative;
+      min-height: 760px;
+      padding-top: 155px;
+      padding-bottom: 86px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: var(--color-primary);
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.5s ease;
+    }
+    .rt-slider::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10, 37, 64, 0.58) 0%, rgba(35, 73, 130, 0.52) 100%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-cutout-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-cutout-col img {
+      max-height: 390px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 36px rgba(10, 37, 64, 0.35));
+    }
+    .sw-text-wrapper {
+      border-left: 1px solid rgba(255, 255, 255, 0.25);
+      padding-left: 36px;
+    }
+    .subtitle {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-white);
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+    .slider-title {
+      font-size: clamp(38px, 4.6vw, 64px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      color: var(--color-white);
+      margin-bottom: 22px;
+    }
+    .hero-teaser-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .slider-teaser {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.6em;
+      letter-spacing: -0.2px;
+      color: var(--soft-white);
+      flex: 1;
+    }
+    .hero-badge-img {
+      width: 118px;
+      height: auto;
+      flex-shrink: 0;
+    }
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 38px;
+      line-height: 1;
+      padding: 12px 18px;
+      transition: color 0.2s;
+    }
+    .slider-arrow:hover { color: #FFFFFF; }
+    .slider-arrow.prev { left: 12px; }
+    .slider-arrow.next { right: 12px; }
+    .slider-fraction {
+      position: absolute;
+      bottom: 26px;
+      right: 36px;
+      z-index: 5;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* =============================================
+       SECTION 1: ONZE DIENSTEN SLIDER (5 Client Services Only) + ISO BADGES
+       ============================================= */
+    .services-section {
+      background: var(--section-offwhite);
+      padding: 100px 0;
+    }
+    .services-slider-shell {
+      position: relative;
+    }
+    .services-viewport {
+      overflow: hidden;
+      padding: 6px 2px 14px;
+    }
+    .services-track {
+      display: flex;
+      gap: 28px;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .service-card-four {
+      flex: 0 0 calc((100% - 56px) / 3);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--color-white);
+      box-shadow: 0 12px 30px rgba(10, 37, 64, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .service-img-top {
+      position: relative;
+      height: 235px;
+      overflow: hidden;
+    }
+    .service-img-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .service-card-four:hover .service-img-top img { transform: scale(1.05); }
+    .service-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, rgba(35, 73, 130, 0.82) 0%, rgba(103, 143, 213, 0.2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .service-img-overlay h4 {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--color-white);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .service-icon-float {
+      width: 70px;
+      height: 70px;
+      margin: -35px auto 0;
+      position: relative;
+      z-index: 3;
+      border-radius: 10px;
+      background: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(10, 37, 64, 0.12);
+      color: var(--color-primary);
+    }
+    .sBox-bg {
+      padding: 22px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: center;
+    }
+    .sBox-bg p {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--color-body);
+      margin-bottom: 22px;
+      flex: 1;
+    }
+    .service-price-note {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--title-font-color);
+      margin-bottom: 14px;
+    }
+    .service-slider-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .slider-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--title-font-color);
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .slider-circle-btn:hover { background: var(--color-primary); color: #FFFFFF; border-color: var(--color-primary); }
+    .dots-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: #CBD5E1;
+      transition: all 0.2s;
+    }
+    .dot-btn.active { background: var(--color-secondary); width: 24px; border-radius: 999px; }
+
+    /* Row 2: 6 ISO Badges */
+    .cert-badges-strip {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      align-items: center;
+      justify-items: center;
+    }
+    .cert-badges-strip img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+    }
+
+    /* =============================================
+       SECTION 2: KLIMAATSYSTEMEN & PRODUCTEN (#234982 + 180px bottom pad)
+       ============================================= */
+    .products-section {
+      background: var(--color-primary);
+      padding: 100px 0 180px;
+      color: var(--color-white);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin-top: 34px;
+    }
+    .productItem {
+      background: var(--dark-card);
+      border-radius: 12px;
+      padding: 30px 24px 26px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+    .productItem:hover { transform: translateY(-4px); }
+    .prod-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .productItem img {
+      width: 210px;
+      height: 210px;
+      margin: 12px auto 18px;
+      object-fit: contain;
+    }
+    .productItem h4 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .productItem span.sub-price {
+      font-size: 14px;
+      color: #DBEAFE;
+      font-weight: 600;
+    }
+
+    /* =============================================
+       SECTION 3: OVERLAPPING CLOUD CTA BANNER (-80px)
+       ============================================= */
+    .cloud-overlap-wrap {
+      margin-top: -80px;
+      position: relative;
+      z-index: 10;
+    }
+    .cloud-banner {
+      border-radius: 12px;
+      overflow: hidden;
+      background: url("./assets/coolair-clouds-bg.webp") center/cover no-repeat;
+      box-shadow: 0 22px 50px rgba(10, 37, 64, 0.2);
+      position: relative;
+    }
+    .cloud-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(35, 73, 130, 0.35);
+    }
+    .cloud-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 40px 44px;
+      color: #FFFFFF;
+    }
+    .cloud-grid h2 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+    .cloud-center-img {
+      width: 247px;
+      height: 247px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+    .cloud-center-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cloud-call-card {
+      background: var(--color-primary);
+      border-radius: 10px;
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--soft-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .cloud-call-card img { width: 52px; height: 52px; object-fit: contain; filter: brightness(0) invert(1); }
+    .cloud-call-card span { font-size: 18px; font-weight: 400; color: var(--soft-white); }
+    .cloud-call-card a { font-size: 22px; font-weight: 700; color: #FFFFFF; }
+
+    /* =============================================
+       SECTION 4: PRICE LIST (CoolAir Dotted Leaders)
+       ============================================= */
+    .pricing-section {
+      padding: 100px 0;
+      background: var(--color-white);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 36px;
+      margin-top: 34px;
+    }
+    .price-pill-bar {
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 7px 15px 8px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 26px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .price-pill-bar.dark { background: var(--color-primary); }
+    .dlm-list { display: flex; flex-direction: column; gap: 14px; }
+    .dlm-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 16px;
+      min-width: 0;
+    }
+    .dlm-name { font-weight: 500; color: var(--title-font-color); min-width: 0; overflow-wrap: break-word; }
+    .dlm-dots { flex: 1; border-bottom: 1px dotted #000000; min-width: 18px; }
+    .dlm-price { font-weight: 700; color: var(--title-font-color); white-space: nowrap; flex-shrink: 0; }
+
+    /* =============================================
+       SECTION 5: WHY CHOOSE US (#234982 + 180px bottom pad)
+       ============================================= */
+    .why-section {
+      background: var(--color-primary);
+      padding: 100px 0 180px;
+      color: #FFFFFF;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 36px;
+    }
+    .why-item {
+      text-align: center;
+      padding: 12px;
+    }
+    .why-item img {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 20px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+    .why-item h4 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .why-item p { font-size: 15px; color: #E2E8F0; line-height: 1.65; }
+
+    /* =============================================
+       SECTION 6: OVERLAPPING TESTIMONIALS (-100px)
+       ============================================= */
+    .testimonials-overlap {
+      margin-top: -100px;
+      position: relative;
+      z-index: 10;
+      padding-bottom: 90px;
+    }
+    .testi-viewport { overflow: hidden; }
+    .testi-track {
+      display: flex;
+      gap: 26px;
+      transition: transform 0.4s ease;
+    }
+    .de_testi {
+      flex: 0 0 calc((100% - 52px) / 3);
+      background: linear-gradient(180deg, rgba(244, 247, 251, 0.96) 0%, rgba(255, 255, 255, 1) 100%);
+      border-radius: 12px;
+      padding: 36px 28px 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 14px 34px rgba(10, 37, 64, 0.08);
+      border: 1px solid #E2E8F0;
+    }
+    .quote-mark {
+      position: absolute;
+      top: 24px;
+      left: 26px;
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 800;
+      color: var(--color-secondary);
+      opacity: 0.7;
+    }
+    .de_testi img.avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(10, 37, 64, 0.12);
+    }
+    .de_testi h4 { font-size: 18px; font-weight: 700; color: var(--title-font-color); }
+    .de_testi small { display: block; font-size: 13px; color: var(--color-body); margin-bottom: 14px; }
+    .de_testi p { font-size: 15.5px; color: var(--title-font-color); line-height: 1.65; margin-bottom: 16px; }
+    .stars { color: var(--star-gold); font-size: 16px; letter-spacing: 2px; }
+
+    /* =============================================
+       SECTION 7: FAQ & CALL US SPLIT (#234982)
+       ============================================= */
+    .faq-section {
+      background: var(--color-primary);
+      padding: 100px 0;
+      color: #FFFFFF;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .faq-photo-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 365px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+    }
+    .faq-photo-card img { width: 100%; height: 100%; object-fit: cover; }
+    .faq-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(10, 37, 64, 0.25) 0%, rgba(10, 37, 64, 0.72) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .faq-photo-overlay h3 { font-size: 26px; font-weight: 700; color: #FFFFFF; text-align: center; }
+    .headset-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 3;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .faq-heading { font-size: 28px; font-weight: 700; color: #FFFFFF; margin-bottom: 24px; }
+    .faq-item { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .faq-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 0;
+      text-align: left;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .faq-btn span.chev { transition: transform 0.25s; font-size: 18px; }
+    .faq-item.open .faq-btn span.chev { transform: rotate(180deg); }
+    .faq-ans {
+      display: none;
+      padding-bottom: 18px;
+      font-size: 15px;
+      color: #E2E8F0;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-ans { display: block; }
+
+    /* =============================================
+       SECTION 8: BLOG / PROJECTEN 3-CARD GRID
+       ============================================= */
+    .blog-section {
+      padding: 100px 0;
+      background: var(--color-white);
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 34px;
+    }
+    .single-blog-card {
+      background: var(--tertiary-color);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-thumb {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+    .blog-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .blog-cat-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .blog-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .blog-body h4 { font-size: 20px; font-weight: 700; line-height: 26px; color: var(--title-font-color); margin-bottom: 10px; }
+    .blog-body p { font-size: 15px; color: var(--color-body); line-height: 1.65; margin-bottom: 20px; flex: 1; }
+    .blog-read-btn {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: #E2E8F0;
+      color: var(--title-font-color);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+    }
+    .blog-read-btn:hover { background: var(--color-primary); color: #FFFFFF; }
+
+    /* =============================================
+       SECTION 9: PRE-FOOTER CTA STRIP & FOOTER
+       ============================================= */
+    .prefooter-strip {
+      background: var(--color-primary);
+      padding: 50px 0 40px;
+      color: #FFFFFF;
+    }
+    .prefooter-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .prefooter-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .prefooter-left svg { color: var(--color-secondary); flex-shrink: 0; }
+
+    .site-footer {
+      background: var(--title-font-color);
+      color: #CBD5E1;
+      padding: 80px 0 30px;
+    }
+    .footer-upper {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.1fr;
+      gap: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+    .footer-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-links-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .footer-col h4 { font-size: 18px; font-weight: 700; color: #FFFFFF; margin-bottom: 16px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+    .footer-col a:hover { color: var(--color-secondary); }
+    .footer-info-item { margin-bottom: 18px; }
+    .footer-info-item strong { display: block; color: #FFFFFF; font-size: 15px; margin-bottom: 2px; }
+    .footer-bottom {
+      padding-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .footer-bottom-links { display: flex; gap: 22px; flex-wrap: wrap; }
+
+    /* Scroll Top & Quote Modal */
+    #top-to-bottom {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      width: 46px;
+      height: 46px;
+      border-radius: 100px;
+      border: none;
+      background: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+    }
+    #top-to-bottom.visible { opacity: 1; pointer-events: auto; }
+    #top-to-bottom:hover { background: var(--color-secondary); }
+
+    /* Mobile Drawer */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(10, 37, 64, 0.6); z-index: 120; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 82vw);
+      background: #FFFFFF; z-index: 130; padding: 26px;
+      display: flex; flex-direction: column; gap: 18px;
+      transform: translateX(100%); transition: transform 0.28s ease;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .drawer-links { display: flex; flex-direction: column; gap: 14px; font-weight: 700; color: var(--title-font-color); font-size: 16px; }
+
+    /* Quote Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(10, 37, 64, 0.72); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; border-radius: 12px; max-width: 540px; width: 100%;
+      padding: 26px; position: relative; max-height: 92vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+      border-radius: 50%; border: 1px solid #E2E8F0; background: #F8F9FA; font-size: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 13px; font-weight: 700; color: var(--title-font-color); }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-family: inherit; font-size: 14px;
+    }
+    .form-success {
+      display: none; margin-top: 14px; padding: 14px; border-radius: 8px;
+      background: #EFF6FF; border: 1px solid var(--color-secondary); color: var(--title-font-color); font-size: 14px; font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: left; }
+      .sw-text-wrapper { border-left: none; padding-left: 0; }
+      .service-card-four { flex: 0 0 calc((100% - 28px) / 2); }
+      .cert-badges-strip { grid-template-columns: repeat(3, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .cloud-grid { grid-template-columns: 1fr; text-align: center; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .de_testi { flex: 0 0 calc((100% - 26px) / 2); }
+      .faq-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-upper { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .top-utility-bar { display: none; }
+      .nav-menu, .header-cta-desktop { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .rt-slider { padding-top: 110px; }
+      .service-card-four { flex: 0 0 100%; }
+      .cert-badges-strip { grid-template-columns: repeat(2, 1fr); }
+      .products-grid, .pricing-grid, .why-grid, .blog-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .de_testi { flex: 0 0 100%; }
+      .dlm-dots { display: none; }
+      .dlm-row { justify-content: space-between; border-bottom: 1px dotted #94A3B8; padding-bottom: 6px; }
+      .slider-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR & MAIN HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="top-utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <a href="tel:0638387556" class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            06 3838 7556
+          </a>
+          <a href="mailto:alhafni.company1@gmail.com" class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            alhafni.company1@gmail.com
+          </a>
+          <span class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Nederland • STEK &amp; VCA Gecertificeerd
+          </span>
+        </div>
+        <div class="utility-socials" aria-label="Social media">
+          <a href="#contact" aria-label="Facebook">f</a>
+          <a href="#contact" aria-label="X">𝕏</a>
+          <a href="#contact" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header-bar">
+      <div class="container header-inner">
+        <a href="#top" class="ah-logo">
+          <svg width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path class="wave-main" d="M2 8c5-5 9-5 14 0s9 5 14 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path class="wave-accent" d="M2 16c5-5 9-5 14 0s9 5 14 0" stroke="#678FD5" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>AH Company</span>
+        </a>
+
+        <!-- Exact Menu Items Preserved -->
+        <nav class="nav-menu" aria-label="Hoofdnavigatie">
+          <a href="#top" class="nav-link">Home</a>
+          <a href="#diensten" class="nav-link">Diensten</a>
+          <a href="#systemen" class="nav-link">Systemen</a>
+          <a href="#prijzen" class="nav-link">Prijzen</a>
+          <a href="#projecten" class="nav-link">Projecten</a>
+          <a href="#faq" class="nav-link">Veelgestelde vragen</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="btn-main header-cta-desktop" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+          <button type="button" class="mobile-menu-btn" id="openDrawer" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 0: HERO SLIDER (CoolAir 1:1) -->
+  <section class="rt-slider" id="top" style="background-image: url('./assets/coolair-hero-bg-1.webp');">
+    <button type="button" class="slider-arrow prev" id="heroPrev" aria-label="Vorige slide">‹</button>
+    <button type="button" class="slider-arrow next" id="heroNext" aria-label="Volgende slide">›</button>
+
+    <div class="container hero-grid">
+      <div class="hero-cutout-col">
+        <img src="./assets/coolair-ac-cutout-1.webp" alt="AH Company Airconditioning Systeem" id="heroCutout" />
+      </div>
+
+      <div class="sw-text-wrapper">
+        <span class="subtitle" id="heroSubtitle">Complete Oplossingen</span>
+        <h1 class="slider-title" id="heroTitle">Specialist in Klimaatbeheersing</h1>
+        <div class="hero-teaser-row">
+          <p class="slider-teaser" id="heroTeaser">
+            Uw specialist in koeltechniek, airconditioning, warmtepompen, CV-installaties en professioneel onderhoud voor woningen en bedrijven.
+          </p>
+          <img src="./assets/coolair-badge.webp" alt="Kwaliteit Badge" class="hero-badge-img" />
+        </div>
+        <a href="#diensten" class="btn-main btn-primary-dark" id="heroCta">Ontdek Onze Diensten</a>
+      </div>
+    </div>
+
+    <div class="slider-fraction" id="heroFraction">1 / 2</div>
+  </section>
+
+  <!-- SECTION 1: ONZE DIENSTEN SLIDER (EXACT 5 CLIENT SERVICES) + CERT BADGES -->
+  <section class="services-section" id="diensten">
+    <div class="container">
+      <h2 class="section-h2">Onze Diensten</h2>
+
+      <div class="services-slider-shell">
+        <div class="services-viewport">
+          <div class="services-track" id="servicesTrack">
+            <!-- 1. Koeltechniek -->
+            <article class="service-card-four">
+              <div class="service-img-top">
+                <img src="./assets/coolair-service-1.webp" alt="Koeltechniek" />
+                <div class="service-img-overlay"><h4>Koeltechniek</h4></div>
+              </div>
+              <div class="service-icon-float">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+              </div>
+              <div class="sBox-bg">
+                <p>Installatie, onderhoud en reparatie van koelsystemen voor woningen, bedrijven en professionele ruimtes.</p>
+                <div class="service-price-note">Maatwerk • Op aanvraag</div>
+                <button type="button" class="btn-main btn-primary-dark" style="width:100%;" data-open-quote="Koeltechniek">Offerte aanvragen</button>
+              </div>
+            </article>
+
+            <!-- 2. Airconditioning -->
+            <article class="service-card-four">
+              <div class="service-img-top">
+                <img src="./assets/coolair-service-2.webp" alt="Airconditioning" />
+                <div class="service-img-overlay"><h4>Airconditioning</h4></div>
+              </div>
+              <div class="service-icon-float">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="8" rx="2"/><path d="M6 18c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0"/></svg>
+              </div>
+              <div class="sBox-bg">
+                <p>Levering, installatie, onderhoud en reparatie van energiezuinige airconditioningsystemen (o.a. Daikin Stylish &amp; Mitsubishi Electric).</p>
+                <div class="service-price-note">Vanaf € 1.800,- incl. btw</div>
+                <button type="button" class="btn-main btn-primary-dark" style="width:100%;" data-open-quote="Airconditioning (Vanaf € 1.800,-)">Offerte aanvragen</button>
+              </div>
+            </article>
+
+            <!-- 3. Warmtepomp -->
+            <article class="service-card-four">
+              <div class="service-img-top">
+                <img src="./assets/coolair-service-3.webp" alt="Warmtepomp" />
+                <div class="service-img-overlay"><h4>Warmtepomp</h4></div>
+              </div>
+              <div class="service-icon-float">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7Z"/><path d="M9 22h6"/></svg>
+              </div>
+              <div class="sBox-bg">
+                <p>Installatie en onderhoud van energiezuinige Inverter R32 warmtepompsystemen, geschikt voor vloerverwarming en radiatoren.</p>
+                <div class="service-price-note">Vanaf € 3.500,- incl. btw</div>
+                <button type="button" class="btn-main btn-primary-dark" style="width:100%;" data-open-quote="Warmtepomp (Vanaf € 3.500,-)">Offerte aanvragen</button>
+              </div>
+            </article>
+
+            <!-- 4. CV Installatie -->
+            <article class="service-card-four">
+              <div class="service-img-top">
+                <img src="./assets/coolair-service-1.webp" alt="CV Installatie" />
+                <div class="service-img-overlay"><h4>CV Installatie</h4></div>
+              </div>
+              <div class="service-icon-float">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>
+              </div>
+              <div class="sBox-bg">
+                <p>Installatie, aansluiting, onderhoud en reparatie van centrale verwarmingssystemen en CV-ketels inclusief garantie.</p>
+                <div class="service-price-note">Vanaf € 2.000,- incl. btw</div>
+                <button type="button" class="btn-main btn-primary-dark" style="width:100%;" data-open-quote="CV Installatie (Vanaf € 2.000,-)">Offerte aanvragen</button>
+              </div>
+            </article>
+
+            <!-- 5. Onderhoud -->
+            <article class="service-card-four">
+              <div class="service-img-top">
+                <img src="./assets/coolair-service-2.webp" alt="Onderhoud" />
+                <div class="service-img-overlay"><h4>Onderhoud</h4></div>
+              </div>
+              <div class="service-icon-float">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="sBox-bg">
+                <p>Periodiek onderhoud (1x/jaar): volledige inspectie, reiniging van filters en condensors, en druk-, temperatuur- &amp; rendementscontrole.</p>
+                <div class="service-price-note">Vanaf € 150,- incl. btw</div>
+                <button type="button" class="btn-main btn-primary-dark" style="width:100%;" data-open-quote="Onderhoud (Vanaf € 150,-)">Afspraak maken</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="service-slider-nav">
+          <button type="button" class="slider-circle-btn" id="srvPrev" aria-label="Vorige dienst">‹</button>
+          <div class="dots-row" id="srvDots"></div>
+          <button type="button" class="slider-circle-btn" id="srvNext" aria-label="Volgende dienst">›</button>
+        </div>
+      </div>
+
+      <!-- 6 Certification Badges Row (CoolAir 1:1) -->
+      <div class="cert-badges-strip">
+        <img src="./assets/coolair-cert-1.webp" alt="Certificering 1" />
+        <img src="./assets/coolair-cert-2.webp" alt="Certificering 2" />
+        <img src="./assets/coolair-cert-3.webp" alt="Certificering 3" />
+        <img src="./assets/coolair-cert-4.webp" alt="Certificering 4" />
+        <img src="./assets/coolair-cert-5.webp" alt="Certificering 5" />
+        <img src="./assets/coolair-cert-6.webp" alt="Certificering 6" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SYSTEMEN & OPLOSSINGEN (#234982) -->
+  <section class="products-section dark-bg" id="systemen">
+    <div class="container">
+      <h2 class="section-h2">Systemen &amp; Oplossingen</h2>
+
+      <div class="products-grid">
+        <div class="productItem">
+          <img src="./assets/coolair-prod-1.webp" alt="Daikin Stylish" />
+          <h4>Daikin Stylish Airco</h4>
+          <span class="sub-price">Vanaf € 1.800,- incl. btw</span>
+        </div>
+
+        <div class="productItem">
+          <span class="prod-pill">Populaire keuze</span>
+          <img src="./assets/coolair-prod-2.webp" alt="Mitsubishi Electric" />
+          <h4>Mitsubishi Electric Airco</h4>
+          <span class="sub-price">Vanaf € 1.800,- incl. btw</span>
+        </div>
+
+        <div class="productItem">
+          <img src="./assets/coolair-prod-3.webp" alt="Koeltechniek" />
+          <h4>Koeltechniek Zakelijk</h4>
+          <span class="sub-price">Op aanvraag</span>
+        </div>
+
+        <div class="productItem">
+          <span class="prod-pill">Inverter R32</span>
+          <img src="./assets/coolair-prod-4.webp" alt="Warmtepomp" />
+          <h4>Warmtepomp Inverter R32</h4>
+          <span class="sub-price">Vanaf € 3.500,- incl. btw</span>
+        </div>
+
+        <div class="productItem">
+          <img src="./assets/coolair-prod-5.webp" alt="CV Installatie" />
+          <h4>CV Installatie</h4>
+          <span class="sub-price">Vanaf € 2.000,- incl. btw</span>
+        </div>
+
+        <div class="productItem">
+          <span class="prod-pill">1x per jaar</span>
+          <img src="./assets/coolair-prod-6.webp" alt="Onderhoud" />
+          <h4>Jaarlijks Onderhoud</h4>
+          <span class="sub-price">Vanaf € 150,- incl. btw</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: OVERLAPPING CLOUD CTA BANNER (-80px) -->
+  <div class="container cloud-overlap-wrap">
+    <div class="cloud-banner">
+      <div class="cloud-grid">
+        <h2>Blijf koel, adem vrij en ervaar energiezuinig comfort het hele jaar door.</h2>
+        <div class="cloud-center-img">
+          <img src="./assets/coolair-cta-ac.webp" alt="Airconditioning installatie" />
+        </div>
+        <div class="cloud-call-card">
+          <img src="./assets/coolair-call-icon.webp" alt="Bel ons" />
+          <span>Direct Advies</span>
+          <a href="tel:0638387556">06 3838 7556</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: PRIJZEN (Dotted-Leader Matrix) -->
+  <section class="pricing-section" id="prijzen">
+    <div class="container">
+      <h2 class="section-h2">Prijzen</h2>
+
+      <div class="pricing-grid">
+        <div>
+          <div class="price-pill-bar">Airconditioning</div>
+          <div class="dlm-list">
+            <div class="dlm-row"><span class="dlm-name">Daikin Stylish Airconditioning</span><span class="dlm-dots"></span><span class="dlm-price">Vanaf € 1.800,-</span></div>
+            <div class="dlm-row"><span class="dlm-name">Mitsubishi Electric Airconditioning</span><span class="dlm-dots"></span><span class="dlm-price">Vanaf € 1.800,-</span></div>
+            <div class="dlm-row"><span class="dlm-name">Levering &amp; installatie</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+            <div class="dlm-row"><span class="dlm-name">Aansluiting &amp; keuring</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+            <div class="dlm-row"><span class="dlm-name">Alle prijzen inclusief btw</span><span class="dlm-dots"></span><span class="dlm-price">Inclusief</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="price-pill-bar">Warmtepomp</div>
+          <div class="dlm-list">
+            <div class="dlm-row"><span class="dlm-name">Warmtepomp Inverter R32</span><span class="dlm-dots"></span><span class="dlm-price">Vanaf € 3.500,-</span></div>
+            <div class="dlm-row"><span class="dlm-name">Geschikt voor vloerverwarming</span><span class="dlm-dots"></span><span class="dlm-price">Ja</span></div>
+            <div class="dlm-row"><span class="dlm-name">Geschikt voor radiatoren</span><span class="dlm-dots"></span><span class="dlm-price">Ja</span></div>
+            <div class="dlm-row"><span class="dlm-name">Inclusief btw en garantie</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+            <div class="dlm-row"><span class="dlm-name">Koeltechniek maatwerk</span><span class="dlm-dots"></span><span class="dlm-price">Op aanvraag</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="price-pill-bar dark">CV Installatie</div>
+          <div class="dlm-list">
+            <div class="dlm-row"><span class="dlm-name">Installatie CV-ketel</span><span class="dlm-dots"></span><span class="dlm-price">Vanaf € 2.000,-</span></div>
+            <div class="dlm-row"><span class="dlm-name">Aansluiting centrale verwarming</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+            <div class="dlm-row"><span class="dlm-name">Inclusief btw en garantie</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+            <div class="dlm-row"><span class="dlm-name">Onderhoud &amp; reparatie CV</span><span class="dlm-dots"></span><span class="dlm-price">Op aanvraag</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="price-pill-bar dark">Onderhoud</div>
+          <div class="dlm-list">
+            <div class="dlm-row"><span class="dlm-name">Jaarlijks onderhoud (1x/jaar)</span><span class="dlm-dots"></span><span class="dlm-price">Vanaf € 150,-</span></div>
+            <div class="dlm-row"><span class="dlm-name">Volledige inspectie van het systeem</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+            <div class="dlm-row"><span class="dlm-name">Reiniging filters, condensors &amp; onderdelen</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+            <div class="dlm-row"><span class="dlm-name">Druk-, temperatuur- &amp; rendementscontrole</span><span class="dlm-dots"></span><span class="dlm-price">Inbegrepen</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: WAAROM KIEZEN VOOR AH COMPANY? -->
+  <section class="why-section dark-bg">
+    <div class="container">
+      <h2 class="section-h2">Waarom kiezen voor AH Company?</h2>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <img src="./assets/coolair-icon-labor.webp" alt="Ervaren vakmanschap" />
+          <h4>Ervaren Vakmanschap</h4>
+          <p>Gediplomeerde en STEK-gecertificeerde monteurs voor iedere installatie.</p>
+        </div>
+        <div class="why-item">
+          <img src="./assets/coolair-icon-calendar.webp" alt="Betrouwbare service" />
+          <h4>Betrouwbare Service</h4>
+          <p>Betrouwbare service en duidelijke communicatie voor woningen en bedrijven.</p>
+        </div>
+        <div class="why-item">
+          <img src="./assets/coolair-icon-price.webp" alt="Energiezuinige oplossingen" />
+          <h4>Energiezuinige Oplossingen</h4>
+          <p>Duurzame systemen met transparante vanafprijzen inclusief btw.</p>
+        </div>
+        <div class="why-item">
+          <img src="./assets/coolair-icon-parts.webp" alt="Kwaliteit en veiligheid" />
+          <h4>Kwaliteit &amp; Veiligheid</h4>
+          <p>Onze monteurs werken veilig en verantwoord volgens de VCA-richtlijnen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: OVERLAPPING TESTIMONIALS SLIDER (-100px) -->
+  <section class="testimonials-overlap">
+    <div class="container">
+      <div class="testi-viewport">
+        <div class="testi-track" id="testiTrack">
+          <div class="de_testi">
+            <span class="quote-mark">“</span>
+            <img src="./assets/coolair-testi-1.jpg" alt="Klant" class="avatar" />
+            <h4>Jeroen V.</h4>
+            <small>Klant</small>
+            <p>Snelle en nette montage van onze Daikin airco. Duidelijke communicatie en keurig afgewerkt.</p>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="de_testi">
+            <span class="quote-mark">“</span>
+            <img src="./assets/coolair-testi-2.jpg" alt="Klant" class="avatar" />
+            <h4>Sanne D.</h4>
+            <small>Klant</small>
+            <p>Zeer tevreden over de nieuwe CV-installatie. Alles werkt perfect en transparante prijzen.</p>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="de_testi">
+            <span class="quote-mark">“</span>
+            <img src="./assets/coolair-testi-3.jpg" alt="Klant" class="avatar" />
+            <h4>Mark B.</h4>
+            <small>Klant</small>
+            <p>Professioneel onderhoud uitgevoerd aan onze zakelijke koelinstallatie. Echt vakwerk.</p>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="de_testi">
+            <span class="quote-mark">“</span>
+            <img src="./assets/coolair-testi-4.jpg" alt="Klant" class="avatar" />
+            <h4>Pieter K.</h4>
+            <small>Klant</small>
+            <p>Warmtepomp laten plaatsen door AH Company. STEK-gecertificeerd en zeer betrouwbaar.</p>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dots-row" id="testiDots" style="justify-content:center;margin-top:26px;"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: FAQ & CALL US SPLIT (#234982) -->
+  <section class="faq-section dark-bg" id="faq">
+    <div class="container faq-grid">
+      <div class="faq-photo-card">
+        <div class="headset-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <img src="./assets/coolair-faq-support.webp" alt="Bel AH Company" />
+        <div class="faq-photo-overlay">
+          <h3>Bel Ons Nu • 06 3838 7556</h3>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="faq-heading">Heeft u vragen?</h2>
+        <div class="faq-item open">
+          <button type="button" class="faq-btn"><span>Wanneer moet ik onderhoud inplannen?</span><span class="chev">⌄</span></button>
+          <div class="faq-ans">Wij adviseren periodiek onderhoud 1 keer per jaar (vanaf € 150,- incl. btw) om storingen te voorkomen en het rendement optimaal te houden.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn"><span>Welke diensten biedt AH Company aan?</span><span class="chev">⌄</span></button>
+          <div class="faq-ans">Wij verzorgen installatie, onderhoud en reparatie voor Koeltechniek, Airconditioning, Warmtepompen, CV-installaties en periodiek onderhoud.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn"><span>Zijn jullie STEK en VCA gecertificeerd?</span><span class="chev">⌄</span></button>
+          <div class="faq-ans">Ja, AH Company is STEK-gecertificeerd installateur en onze monteurs werken veilig volgens de VCA-richtlijnen.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn"><span>Zijn de prijzen op de website inclusief btw?</span><span class="chev">⌄</span></button>
+          <div class="faq-ans">Ja, al onze vermelde vanafprijzen (Airco vanaf € 1.800,-, CV vanaf € 2.000,-, Warmtepomp vanaf € 3.500,- en Onderhoud vanaf € 150,-) zijn inclusief btw.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-btn"><span>Hoe vraag ik een vrijblijvende offerte aan?</span><span class="chev">⌄</span></button>
+          <div class="faq-ans">Klik op "Offerte aanvragen" of bel direct met 06 3838 7556 / mail naar alhafni.company1@gmail.com.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: PROJECTEN & UPDATES (CoolAir 3-Card #F4F7FB Row) -->
+  <section class="blog-section" id="projecten">
+    <div class="container">
+      <h2 class="section-h2">Projecten &amp; Klimaattips</h2>
+
+      <div class="blog-grid">
+        <article class="single-blog-card">
+          <div class="blog-thumb">
+            <img src="./assets/coolair-blog-1.webp" alt="Airconditioning checklist" />
+            <span class="blog-cat-pill">AIRCONDITIONING</span>
+          </div>
+          <div class="blog-body">
+            <h4>Daikin &amp; Mitsubishi Electric Split Installaties</h4>
+            <p>Vakkundige levering, montage, aansluiting en keuring voor woningen en bedrijfspanden.</p>
+            <button type="button" class="blog-read-btn" data-open-quote="Airconditioning (Vanaf € 1.800,-)">Offerte aanvragen</button>
+          </div>
+        </article>
+
+        <article class="single-blog-card">
+          <div class="blog-thumb">
+            <img src="./assets/coolair-blog-2.webp" alt="Warmtepomp advies" />
+            <span class="blog-cat-pill">WARMTEPOMP</span>
+          </div>
+          <div class="blog-body">
+            <h4>Duurzaam Verwarmen met Inverter R32 Warmtepompen</h4>
+            <p>Energiezuinige warmtepompen, geschikt voor vloerverwarming en radiatoren inclusief garantie.</p>
+            <button type="button" class="blog-read-btn" data-open-quote="Warmtepomp (Vanaf € 3.500,-)">Offerte aanvragen</button>
+          </div>
+        </article>
+
+        <article class="single-blog-card">
+          <div class="blog-thumb">
+            <img src="./assets/coolair-blog-3.webp" alt="Periodiek onderhoud" />
+            <span class="blog-cat-pill">ONDERHOUD</span>
+          </div>
+          <div class="blog-body">
+            <h4>Jaarlijkse Inspectie voor Maximaal Rendement</h4>
+            <p>Reiniging van filters en condensors, druk- &amp; temperatuurcontrole en het voorkomen van storingen.</p>
+            <button type="button" class="blog-read-btn" data-open-quote="Onderhoud (Vanaf € 150,-)">Afspraak maken</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: PRE-FOOTER CTA STRIP -->
+  <section class="prefooter-strip">
+    <div class="container prefooter-inner">
+      <div class="prefooter-left">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>Kwalitatieve oplossingen voor klimaatbeheersing, airco &amp; verwarming</span>
+      </div>
+      <button type="button" class="btn-main" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+    </div>
+  </section>
+
+  <!-- FOOTER (#0A2540) -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-upper">
+        <div>
+          <a href="#top" class="ah-logo" style="color:#FFFFFF;margin-bottom:16px;">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+              <path d="M2 8c5-5 9-5 14 0s9 5 14 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M2 16c5-5 9-5 14 0s9 5 14 0" stroke="#678FD5" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>AH Company</span>
+          </a>
+          <p style="font-size:15px;line-height:1.7;">
+            Uw specialist in klimaatbeheersing, airconditioning, koeltechniek, warmtepompen, CV-installaties en professioneel onderhoud in Nederland.
+          </p>
+          <div class="footer-socials">
+            <a href="#contact" aria-label="Facebook">f</a>
+            <a href="#contact" aria-label="X">𝕏</a>
+            <a href="#contact" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+
+        <div class="footer-links-split">
+          <div class="footer-col">
+            <h4>Navigatie</h4>
+            <ul>
+              <li><a href="#top">Home</a></li>
+              <li><a href="#diensten">Diensten</a></li>
+              <li><a href="#systemen">Systemen</a></li>
+              <li><a href="#prijzen">Prijzen</a></li>
+              <li><a href="#projecten">Projecten</a></li>
+              <li><a href="#faq">Veelgestelde vragen</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Diensten</h4>
+            <ul>
+              <li><a href="#diensten">Koeltechniek</a></li>
+              <li><a href="#diensten">Airconditioning</a></li>
+              <li><a href="#diensten">Warmtepomp</a></li>
+              <li><a href="#diensten">CV Installatie</a></li>
+              <li><a href="#diensten">Onderhoud</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-info-item">
+            <strong>Direct Contact</strong>
+            <a href="tel:0638387556">06 3838 7556</a>
+          </div>
+          <div class="footer-info-item">
+            <strong>Werkgebied &amp; Registratie</strong>
+            <span>Nederland • KvK nummer 42114151</span>
+          </div>
+          <div class="footer-info-item">
+            <strong>Stuur een bericht</strong>
+            <a href="mailto:alhafni.company1@gmail.com">alhafni.company1@gmail.com</a>
+            <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Btw nummer NL005503803B60</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright 2026 - AH Company | Klimaatbeheersing, Airconditioning, CV Installatie, Onderhoud</span>
+        <div class="footer-bottom-links">
+          <a href="#diensten">Koeltechniek</a>
+          <a href="#diensten">Airconditioning</a>
+          <a href="#diensten">Warmtepomp</a>
+          <a href="#diensten">CV Installatie</a>
+          <a href="#diensten">Onderhoud</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button type="button" id="top-to-bottom" aria-label="Terug naar boven">↑</button>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E8F0;padding-bottom:14px;">
+      <strong style="color:var(--title-font-color);font-size:18px;">AH Company</strong>
+      <button type="button" id="closeDrawer" style="width:36px;height:36px;border:1px solid #E2E8F0;background:#F8F9FA;border-radius:8px;font-size:18px;">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#top" class="drawer-link">Home</a>
+      <a href="#diensten" class="drawer-link">Diensten</a>
+      <a href="#systemen" class="drawer-link">Systemen</a>
+      <a href="#prijzen" class="drawer-link">Prijzen</a>
+      <a href="#projecten" class="drawer-link">Projecten</a>
+      <a href="#faq" class="drawer-link">Veelgestelde vragen</a>
+    </nav>
+    <button type="button" class="btn-main" style="margin-top:auto;" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+  </aside>
+
+  <!-- QUOTE MODAL -->
+  <div class="modal-overlay" id="quoteModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeQuote" aria-label="Sluiten">×</button>
+      <h3 style="font-size:22px;font-weight:700;color:var(--title-font-color);margin-bottom:6px;">Offerte aanvragen</h3>
+      <p style="font-size:14px;">Selecteer de gewenste dienst van AH Company.</p>
+      <form id="quoteForm">
+        <div class="form-grid">
+          <div class="form-field"><label for="qName">Naam *</label><input type="text" id="qName" required placeholder="Uw naam" /></div>
+          <div class="form-field"><label for="qPhone">Telefoonnummer *</label><input type="tel" id="qPhone" required placeholder="06 ..." /></div>
+          <div class="form-field"><label for="qEmail">E-mailadres *</label><input type="email" id="qEmail" required placeholder="naam@voorbeeld.nl" /></div>
+          <div class="form-field">
+            <label for="qService">Dienst</label>
+            <select id="qService">
+              <option>Koeltechniek</option>
+              <option>Airconditioning (Vanaf € 1.800,-)</option>
+              <option>Warmtepomp (Vanaf € 3.500,-)</option>
+              <option>CV Installatie (Vanaf € 2.000,-)</option>
+              <option>Onderhoud (Vanaf € 150,-)</option>
+              <option>Algemene offerte</option>
+            </select>
+          </div>
+          <div class="form-field full"><label for="qMsg">Opmerking</label><textarea id="qMsg" rows="2" placeholder="Beschrijf kort uw situatie..."></textarea></div>
+        </div>
+        <button type="submit" class="btn-main" style="width:100%;margin-top:16px;">Verstuur aanvraag</button>
+        <div class="form-success" id="quoteSuccess">Bedankt! Uw aanvraag voor <strong id="qConfirm"></strong> is geregistreerd voor <strong>alhafni.company1@gmail.com</strong>.</div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Sticky Header & Scroll Top
+    const siteHeader = document.getElementById('siteHeader');
+    const topBtn = document.getElementById('top-to-bottom');
+    function onScroll() {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      siteHeader.classList.toggle('sticky-header-on', y > 40);
+      topBtn.classList.toggle('visible', y > 400);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Hero Slider (CoolAir 1:1)
+    const heroSlides = [
+      {
+        bg: './assets/coolair-hero-bg-1.webp',
+        img: './assets/coolair-ac-cutout-1.webp',
+        sub: 'Complete Oplossingen',
+        title: 'Specialist in Klimaatbeheersing',
+        teaser: 'Uw specialist in koeltechniek, airconditioning, warmtepompen, CV-installaties en professioneel onderhoud voor woningen en bedrijven.',
+        cta: 'Ontdek Onze Diensten'
+      },
+      {
+        bg: './assets/coolair-hero-bg-2.webp',
+        img: './assets/coolair-ac-cutout-2.webp',
+        sub: 'Klimaat & Comfort',
+        title: 'Het Hele Jaar Optimaal Comfort',
+        teaser: 'Betrouwbare service, ervaren STEK & VCA vakmanschap en energiezuinige klimaatoplossingen in heel Nederland.',
+        cta: 'Bekijk Onze Prijzen'
+      }
+    ];
+    let heroIdx = 0;
+    const heroEl = document.getElementById('top');
+    const heroCutout = document.getElementById('heroCutout');
+    const heroSubtitle = document.getElementById('heroSubtitle');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroTeaser = document.getElementById('heroTeaser');
+    const heroCta = document.getElementById('heroCta');
+    const heroFraction = document.getElementById('heroFraction');
+
+    function setHeroSlide(i) {
+      heroIdx = (i + heroSlides.length) % heroSlides.length;
+      const s = heroSlides[heroIdx];
+      heroEl.style.backgroundImage = `url('${s.bg}')`;
+      heroCutout.src = s.img;
+      heroSubtitle.textContent = s.sub;
+      heroTitle.textContent = s.title;
+      heroTeaser.textContent = s.teaser;
+      heroCta.textContent = s.cta;
+      heroCta.href = heroIdx === 0 ? '#diensten' : '#prijzen';
+      heroFraction.textContent = `${heroIdx + 1} / ${heroSlides.length}`;
+    }
+    document.getElementById('heroPrev').addEventListener('click', () => setHeroSlide(heroIdx - 1));
+    document.getElementById('heroNext').addEventListener('click', () => setHeroSlide(heroIdx + 1));
+
+    // Services Slider (5 Client Services Only)
+    const servicesTrack = document.getElementById('servicesTrack');
+    const srvCards = document.querySelectorAll('.service-card-four');
+    const srvDotsWrap = document.getElementById('srvDots');
+    let srvIdx = 0;
+
+    function visibleServicesCount() {
+      if (window.innerWidth <= 767) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+    function maxSrvIndex() {
+      return Math.max(0, srvCards.length - visibleServicesCount());
+    }
+    function buildServiceDots() {
+      const count = maxSrvIndex() + 1;
+      srvDotsWrap.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot-btn' + (i === srvIdx ? ' active' : '');
+        b.setAttribute('aria-label', `Service slide ${i + 1}`);
+        b.addEventListener('click', () => moveServices(i));
+        srvDotsWrap.appendChild(b);
+      }
+    }
+    function moveServices(i) {
+      const max = maxSrvIndex();
+      srvIdx = Math.max(0, Math.min(max, i));
+      const cardW = srvCards[0].getBoundingClientRect().width;
+      const gap = 28;
+      servicesTrack.style.transform = `translateX(-${srvIdx * (cardW + gap)}px)`;
+      Array.from(srvDotsWrap.children).forEach((d, idx) => d.classList.toggle('active', idx === srvIdx));
+    }
+    document.getElementById('srvPrev').addEventListener('click', () => moveServices(srvIdx <= 0 ? maxSrvIndex() : srvIdx - 1));
+    document.getElementById('srvNext').addEventListener('click', () => moveServices(srvIdx >= maxSrvIndex() ? 0 : srvIdx + 1));
+    window.addEventListener('resize', () => { buildServiceDots(); moveServices(srvIdx); });
+    buildServiceDots();
+
+    // Testimonials Slider
+    const testiTrack = document.getElementById('testiTrack');
+    const testiCards = document.querySelectorAll('.de_testi');
+    const testiDotsWrap = document.getElementById('testiDots');
+    let testiIdx = 0;
+    function visibleTestiCount() {
+      if (window.innerWidth <= 767) return 1;
+      if (window.innerWidth <= 1024) return 2;
+      return 3;
+    }
+    function buildTestiDots() {
+      const max = Math.max(0, testiCards.length - visibleTestiCount());
+      testiDotsWrap.innerHTML = '';
+      for (let i = 0; i <= max; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot-btn' + (i === testiIdx ? ' active' : '');
+        b.setAttribute('aria-label', `Review slide ${i + 1}`);
+        b.addEventListener('click', () => moveTesti(i));
+        testiDotsWrap.appendChild(b);
+      }
+    }
+    function moveTesti(i) {
+      const max = Math.max(0, testiCards.length - visibleTestiCount());
+      testiIdx = Math.max(0, Math.min(max, i));
+      const w = testiCards[0].getBoundingClientRect().width;
+      testiTrack.style.transform = `translateX(-${testiIdx * (w + 26)}px)`;
+      Array.from(testiDotsWrap.children).forEach((d, idx) => d.classList.toggle('active', idx === testiIdx));
+    }
+    window.addEventListener('resize', () => { buildTestiDots(); moveTesti(testiIdx); });
+    buildTestiDots();
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // Mobile Drawer
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    function toggleDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+    }
+    document.getElementById('openDrawer').addEventListener('click', () => toggleDrawer(true));
+    document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+    document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => toggleDrawer(false)));
+
+    // Quote Modal
+    const quoteModal = document.getElementById('quoteModal');
+    const qService = document.getElementById('qService');
+    const quoteSuccess = document.getElementById('quoteSuccess');
+    const qConfirm = document.getElementById('qConfirm');
+    document.querySelectorAll('[data-open-quote]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleDrawer(false);
+        quoteSuccess.style.display = 'none';
+        const val = btn.dataset.openQuote || '';
+        const match = Array.from(qService.options).find(o => o.text.toLowerCase().includes(val.split(' ')[0].toLowerCase()));
+        if (match) qService.value = match.value;
+        quoteModal.classList.add('open');
+      });
+    });
+    document.getElementById('closeQuote').addEventListener('click', () => quoteModal.classList.remove('open'));
+    quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) quoteModal.classList.remove('open'); });
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      qConfirm.textContent = qService.value;
+      quoteSuccess.style.display = 'block';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { quoteModal.classList.remove('open'); toggleDrawer(false); }
+    });
+  </script>
+</body>
+</html>
