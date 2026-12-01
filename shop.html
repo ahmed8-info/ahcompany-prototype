@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop – AH Company | Airco, Warmtepomp &amp; Verwarming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #234982;
+      --color-secondary: #678FD5;
+      --title-font-color: #0A2540;
+      --tertiary-color: #F4F7FB;
+      --section-offwhite: #F8F9FA;
+      --color-white: #FFFFFF;
+      --color-body: #7B8893;
+      --star-gold: #F2B827;
+      --content-width: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], footer[id] { scroll-margin-top: 125px; }
+    body {
+      margin: 0;
+      font-family: "Manrope", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--color-body);
+      background-color: var(--color-white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      background: var(--color-secondary);
+      color: var(--color-white);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn-main:hover {
+      background: var(--color-primary);
+      box-shadow: 2px 2px 20px 0 rgba(29, 29, 31, 0.35);
+      transform: translateY(-1px);
+    }
+
+    /* TOP UTILITY BAR & HEADER */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    .site-header.sticky-header-on { position: fixed; }
+    .top-utility-bar {
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 42px;
+      gap: 16px;
+    }
+    .utility-left { display: flex; align-items: center; flex-wrap: wrap; }
+    .utility-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+    .utility-item:first-child { padding-left: 0; }
+    .utility-item:last-child { border-right: none; }
+    .utility-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.9; }
+    .utility-socials { display: flex; align-items: center; gap: 14px; }
+    .utility-socials a { color: #FFFFFF; opacity: 0.88; display: inline-flex; align-items: center; transition: opacity 0.2s; }
+    .utility-socials a:hover { opacity: 1; color: var(--color-secondary); }
+
+    .main-header-bar { background: transparent; transition: background 0.18s ease, box-shadow 0.18s ease; }
+    .site-header.sticky-header-on .main-header-bar {
+      background: var(--color-white);
+      border-bottom: 1px solid #E5EAF2;
+      box-shadow: 0 4px 18px rgba(10, 37, 64, 0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+    .ah-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+      color: var(--color-white);
+      transition: color 0.15s ease;
+    }
+    .site-header.sticky-header-on .ah-logo { color: #0A2540; }
+    .site-header.sticky-header-on .ah-logo svg path.wave-main { stroke: var(--color-primary); }
+    .site-header.sticky-header-on .ah-logo svg path.wave-accent { stroke: var(--color-secondary); }
+
+    .nav-menu { display: flex; align-items: center; gap: 22px; }
+    .nav-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-white);
+      padding: 8px 0;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { color: #E2ECFF; }
+    .nav-link.active { color: #FFFFFF; border-bottom-color: var(--color-secondary); }
+    .site-header.sticky-header-on .nav-link { color: #0A2540; }
+    .site-header.sticky-header-on .nav-link:hover { color: var(--color-primary); }
+    .site-header.sticky-header-on .nav-link.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+    .cart-nav-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .cart-nav-btn:hover { background: var(--color-secondary); border-color: var(--color-secondary); color: #FFFFFF; }
+    .site-header.sticky-header-on .cart-nav-btn { color: #0A2540; border-color: #CBD5E1; background: #F8F9FA; }
+    .cart-badge-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+    }
+    .site-header.sticky-header-on .mobile-menu-btn {
+      color: var(--title-font-color);
+      border-color: #E2E8F0;
+      background: #F8F9FA;
+    }
+
+    /* COOLAIR SHOP HERO BREADCRUMB BANNER */
+    .shop-hero {
+      position: relative;
+      min-height: 368px;
+      padding-top: 158px;
+      padding-bottom: 84px;
+      background-color: var(--color-primary);
+      background-image: url('./assets/coolair-hero-bg-1.webp');
+      background-size: cover;
+      background-position: center;
+      color: #FFFFFF;
+    }
+    .shop-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10, 37, 64, 0.68) 0%, rgba(35, 73, 130, 0.62) 100%);
+      pointer-events: none;
+    }
+    .shop-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .shop-hero h1 {
+      font-size: clamp(36px, 4.5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .breadcrumb-trail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .breadcrumb-trail a:hover { color: #FFFFFF; text-decoration: underline; }
+    .shop-hero-tagline {
+      max-width: 390px;
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      text-align: right;
+    }
+    .hero-overlap-badge {
+      position: absolute;
+      left: 50%;
+      bottom: -36px;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: 4px solid #FFFFFF;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(10, 37, 64, 0.22);
+    }
+
+    /* SHOP ARCHIVE SECTION */
+    .shop-main-section {
+      padding: 86px 0 105px;
+      background: var(--color-white);
+    }
+    .shop-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+      justify-content: center;
+    }
+    .filter-pill-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #DCE5F2;
+      background: var(--tertiary-color);
+      color: var(--title-font-color);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .filter-pill-btn:hover {
+      border-color: var(--color-secondary);
+      color: var(--color-primary);
+    }
+    .filter-pill-btn.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .shop-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--section-offwhite);
+      border: 1px solid #E5EAF2;
+      border-radius: 12px;
+      margin-bottom: 34px;
+    }
+    .shop-count {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--title-font-color);
+    }
+    .shop-sort-select {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--title-font-color);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+    }
+    .shop-sort-select:focus { border-color: var(--color-secondary); }
+
+    /* CoolAir 3-Column Shop Grid */
+    .shop-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .shop-card {
+      background: #FFFFFF;
+      border: 1px solid #E5EAF2;
+      border-radius: 14px;
+      padding: 24px 22px 26px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .shop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(10, 37, 64, 0.08);
+      border-color: var(--color-secondary);
+    }
+    .shop-card-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      background: #FFFFFF;
+      border: 1px solid #DCE5F2;
+      color: var(--color-primary);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .shop-card-imgwrap {
+      width: 100%;
+      height: 250px;
+      background: var(--tertiary-color);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .shop-card-imgwrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .shop-card:hover .shop-card-imgwrap img { transform: scale(1.04); }
+    .shop-card-cat {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-secondary);
+      margin-bottom: 6px;
+    }
+    .shop-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--title-font-color);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .shop-card h2 a:hover { color: var(--color-secondary); }
+    .shop-card-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--color-body);
+      margin-bottom: 14px;
+    }
+    .shop-card-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 18px;
+    }
+    .shop-card-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .shop-add-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 8px;
+      border: none;
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .shop-add-btn:hover { background: var(--color-primary); }
+    .shop-view-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--title-font-color);
+      padding: 4px 0;
+      transition: color 0.2s;
+    }
+    .shop-view-link:hover { color: var(--color-secondary); }
+
+    /* PRE-FOOTER & FOOTER */
+    .prefooter-strip {
+      background: var(--color-primary);
+      padding: 50px 0 40px;
+      color: #FFFFFF;
+    }
+    .prefooter-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .prefooter-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .prefooter-left svg { color: var(--color-secondary); flex-shrink: 0; }
+
+    .site-footer {
+      background: var(--title-font-color);
+      color: #CBD5E1;
+      padding: 80px 0 30px;
+    }
+    .footer-upper {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.1fr;
+      gap: 44px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .footer-links-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .footer-col h4 { font-size: 18px; font-weight: 700; color: #FFFFFF; margin-bottom: 16px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+    .footer-col a:hover { color: var(--color-secondary); }
+    .footer-info-item { margin-bottom: 18px; }
+    .footer-info-item strong { display: block; color: #FFFFFF; font-size: 15px; margin-bottom: 2px; }
+    .footer-bottom {
+      padding-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .footer-bottom-links { display: flex; gap: 22px; flex-wrap: wrap; }
+
+    /* SCROLL TOP, DRAWER & MODAL */
+    #top-to-bottom {
+      position: fixed; right: 24px; bottom: 24px; z-index: 90;
+      width: 46px; height: 46px; border-radius: 100px; border: none;
+      background: var(--color-primary); color: #FFFFFF; font-size: 20px;
+      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.35);
+      opacity: 0; pointer-events: none; transition: all 0.25s;
+    }
+    #top-to-bottom.visible { opacity: 1; pointer-events: auto; }
+    #top-to-bottom:hover { background: var(--color-secondary); }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(10, 37, 64, 0.6); z-index: 120; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 82vw);
+      background: #FFFFFF; z-index: 130; padding: 26px;
+      display: flex; flex-direction: column; gap: 18px;
+      transform: translateX(100%); transition: transform 0.28s ease;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .drawer-links { display: flex; flex-direction: column; gap: 14px; font-weight: 700; color: var(--title-font-color); font-size: 16px; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(10, 37, 64, 0.72); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: #FFFFFF; border-radius: 12px; max-width: 540px; width: 100%;
+      padding: 26px; position: relative; max-height: 92vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px;
+      border-radius: 50%; border: 1px solid #E2E8F0; background: #F8F9FA; font-size: 18px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 13px; font-weight: 700; color: var(--title-font-color); }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-family: inherit; font-size: 14px;
+    }
+    .form-success {
+      display: none; margin-top: 14px; padding: 14px; border-radius: 8px;
+      background: #EFF6FF; border: 1px solid var(--color-secondary); color: var(--title-font-color); font-size: 14px; font-weight: 600;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-menu, .header-cta-desktop { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 992px) {
+      .shop-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-upper { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .top-utility-bar { display: none; }
+      .shop-hero { padding-top: 118px; min-height: 310px; }
+      .shop-hero-tagline { text-align: left; }
+      .shop-grid-3, .form-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR & MAIN HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="top-utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <a href="tel:0638387556" class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            06 3838 7556
+          </a>
+          <a href="mailto:alhafni.company1@gmail.com" class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            alhafni.company1@gmail.com
+          </a>
+          <span class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Nederland • STEK &amp; VCA Gecertificeerd
+          </span>
+        </div>
+        <div class="utility-socials" aria-label="Social media">
+          <a href="#contact" aria-label="Facebook">f</a>
+          <a href="#contact" aria-label="X">𝕏</a>
+          <a href="#contact" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header-bar">
+      <div class="container header-inner">
+        <a href="./index.html" class="ah-logo">
+          <svg width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path class="wave-main" d="M2 8c5-5 9-5 14 0s9 5 14 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path class="wave-accent" d="M2 16c5-5 9-5 14 0s9 5 14 0" stroke="#678FD5" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>AH Company</span>
+        </a>
+
+        <nav class="nav-menu" aria-label="Hoofdnavigatie">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./index.html#diensten" class="nav-link">Diensten</a>
+          <a href="./index.html#systemen" class="nav-link">Systemen</a>
+          <a href="./index.html#prijzen" class="nav-link">Prijzen</a>
+          <a href="./shop.html" class="nav-link active">Shop</a>
+          <a href="./index.html#projecten" class="nav-link">Projecten</a>
+          <a href="./index.html#faq" class="nav-link">Veelgestelde vragen</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="cart-nav-btn" data-open-cart aria-label="Winkelwagen openen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-badge-count">0</span>
+          </button>
+          <button type="button" class="btn-main header-cta-desktop" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+          <button type="button" class="mobile-menu-btn" id="openDrawer" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SHOP BREADCRUMB HERO -->
+  <section class="shop-hero">
+    <div class="container shop-hero-grid">
+      <div>
+        <span class="hero-pill">Onze Webshop</span>
+        <h1>Shop</h1>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span>›</span>
+          <span>Shop</span>
+        </nav>
+      </div>
+      <p class="shop-hero-tagline">
+        Kies uw airco, warmtepomp, CV-installatie of onderhoudspakket — altijd vakkundig geplaatst door AH Company.
+      </p>
+    </div>
+
+    <!-- CoolAir Bottom-Center Overlapping Cart Icon -->
+    <div class="hero-overlap-badge" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+        <path d="M3 6h18"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MAIN SHOP ARCHIVE -->
+  <main class="shop-main-section">
+    <div class="container">
+      <div class="shop-filter-pills" id="shopFilterPills" role="tablist" aria-label="Filter op categorie">
+        <button type="button" class="filter-pill-btn active" data-cat="Alle">Alle</button>
+        <button type="button" class="filter-pill-btn" data-cat="Airconditioning">Airconditioning</button>
+        <button type="button" class="filter-pill-btn" data-cat="Warmtepomp">Warmtepomp</button>
+        <button type="button" class="filter-pill-btn" data-cat="CV Installatie">CV Installatie</button>
+        <button type="button" class="filter-pill-btn" data-cat="Koeltechniek">Koeltechniek</button>
+        <button type="button" class="filter-pill-btn" data-cat="Onderhoud">Onderhoud</button>
+      </div>
+
+      <div class="shop-toolbar">
+        <div class="shop-count" id="shopCount">Alle 6 resultaten weergegeven</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <label for="shopSort" style="font-size:13px;font-weight:700;color:var(--title-font-color);">Sorteren:</label>
+          <select id="shopSort" class="shop-sort-select" aria-label="Producten sorteren">
+            <option value="default">Standaard sortering</option>
+            <option value="popular">Populariteit</option>
+            <option value="price-asc">Prijs: laag naar hoog</option>
+            <option value="price-desc">Prijs: hoog naar laag</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="shop-grid-3" id="shopGrid"></div>
+    </div>
+  </main>
+
+  <!-- PRE-FOOTER CTA STRIP -->
+  <section class="prefooter-strip">
+    <div class="container prefooter-inner">
+      <div class="prefooter-left">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>Advies op maat nodig voor uw woning of bedrijfspand?</span>
+      </div>
+      <button type="button" class="btn-main" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+    </div>
+  </section>
+
+  <!-- FOOTER (#0A2540) -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-upper">
+        <div>
+          <a href="./index.html" class="ah-logo" style="color:#FFFFFF;margin-bottom:16px;">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+              <path d="M2 8c5-5 9-5 14 0s9 5 14 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M2 16c5-5 9-5 14 0s9 5 14 0" stroke="#678FD5" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>AH Company</span>
+          </a>
+          <p style="font-size:15px;line-height:1.7;">
+            Uw specialist in klimaatbeheersing, airconditioning, koeltechniek, warmtepompen, CV-installaties en professioneel onderhoud in Nederland.
+          </p>
+          <div class="footer-socials">
+            <a href="#contact" aria-label="Facebook">f</a>
+            <a href="#contact" aria-label="X">𝕏</a>
+            <a href="#contact" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+
+        <div class="footer-links-split">
+          <div class="footer-col">
+            <h4>Navigatie</h4>
+            <ul>
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./index.html#diensten">Diensten</a></li>
+              <li><a href="./index.html#systemen">Systemen</a></li>
+              <li><a href="./index.html#prijzen">Prijzen</a></li>
+              <li><a href="./shop.html">Shop</a></li>
+              <li><a href="./index.html#projecten">Projecten</a></li>
+              <li><a href="./index.html#faq">Veelgestelde vragen</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Producten</h4>
+            <ul>
+              <li><a href="./product.html?slug=daikin-stylish-airco">Daikin Stylish Airco</a></li>
+              <li><a href="./product.html?slug=mitsubishi-electric-airco">Mitsubishi Electric</a></li>
+              <li><a href="./product.html?slug=warmtepomp-inverter-r32">Warmtepomp R32</a></li>
+              <li><a href="./product.html?slug=cv-ketel-installatie">CV-Ketel Pakket</a></li>
+              <li><a href="./product.html?slug=jaarlijks-onderhoud-pakket">Onderhoudspakket</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-info-item">
+            <strong>Direct Contact</strong>
+            <a href="tel:0638387556">06 3838 7556</a>
+          </div>
+          <div class="footer-info-item">
+            <strong>Werkgebied &amp; Registratie</strong>
+            <span>Nederland • KvK nummer 42114151</span>
+          </div>
+          <div class="footer-info-item">
+            <strong>Stuur een bericht</strong>
+            <a href="mailto:alhafni.company1@gmail.com">alhafni.company1@gmail.com</a>
+            <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Btw nummer NL005503803B60</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright 2026 - AH Company | Klimaatbeheersing, Airconditioning, CV Installatie, Onderhoud</span>
+        <div class="footer-bottom-links">
+          <a href="./shop.html?cat=Koeltechniek">Koeltechniek</a>
+          <a href="./shop.html?cat=Airconditioning">Airconditioning</a>
+          <a href="./shop.html?cat=Warmtepomp">Warmtepomp</a>
+          <a href="./shop.html?cat=CV+Installatie">CV Installatie</a>
+          <a href="./shop.html?cat=Onderhoud">Onderhoud</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="top-to-bottom" aria-label="Terug naar boven">↑</button>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E8F0;padding-bottom:14px;">
+      <strong style="color:var(--title-font-color);font-size:18px;">AH Company</strong>
+      <button type="button" id="closeDrawer" style="width:36px;height:36px;border:1px solid #E2E8F0;background:#F8F9FA;border-radius:8px;font-size:18px;">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="./index.html" class="drawer-link">Home</a>
+      <a href="./index.html#diensten" class="drawer-link">Diensten</a>
+      <a href="./index.html#systemen" class="drawer-link">Systemen</a>
+      <a href="./index.html#prijzen" class="drawer-link">Prijzen</a>
+      <a href="./shop.html" class="drawer-link">Shop</a>
+      <a href="./index.html#projecten" class="drawer-link">Projecten</a>
+      <a href="./index.html#faq" class="drawer-link">Veelgestelde vragen</a>
+    </nav>
+    <button type="button" class="btn-main" style="margin-top:auto;" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+  </aside>
+
+  <!-- QUOTE MODAL -->
+  <div class="modal-overlay" id="quoteModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeQuote" aria-label="Sluiten">×</button>
+      <h3 style="font-size:22px;font-weight:700;color:var(--title-font-color);margin-bottom:6px;">Offerte aanvragen</h3>
+      <p style="font-size:14px;">Selecteer de gewenste dienst of installatie van AH Company.</p>
+      <form id="quoteForm">
+        <div class="form-grid">
+          <div class="form-field"><label for="qName">Naam *</label><input type="text" id="qName" required placeholder="Uw naam" /></div>
+          <div class="form-field"><label for="qPhone">Telefoonnummer *</label><input type="tel" id="qPhone" required placeholder="06 ..." /></div>
+          <div class="form-field"><label for="qEmail">E-mailadres *</label><input type="email" id="qEmail" required placeholder="naam@voorbeeld.nl" /></div>
+          <div class="form-field">
+            <label for="qService">Dienst</label>
+            <select id="qService">
+              <option>Koeltechniek</option>
+              <option>Airconditioning (Vanaf € 1.800,-)</option>
+              <option>Warmtepomp (Vanaf € 3.500,-)</option>
+              <option>CV Installatie (Vanaf € 2.000,-)</option>
+              <option>Onderhoud (Vanaf € 150,-)</option>
+              <option>Algemene offerte</option>
+            </select>
+          </div>
+          <div class="form-field full"><label for="qMsg">Opmerking</label><textarea id="qMsg" rows="2" placeholder="Beschrijf kort uw situatie..."></textarea></div>
+        </div>
+        <button type="submit" class="btn-main" style="width:100%;margin-top:16px;">Verstuur aanvraag</button>
+        <div class="form-success" id="quoteSuccess">Bedankt! Uw aanvraag voor <strong id="qConfirm"></strong> is geregistreerd voor <strong>alhafni.company1@gmail.com</strong>.</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./store.js"></script>
+  <script>
+    // Sticky Header & Scroll Top
+    const siteHeader = document.getElementById('siteHeader');
+    const topBtn = document.getElementById('top-to-bottom');
+    function onScroll() {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      siteHeader.classList.toggle('sticky-header-on', y > 40);
+      topBtn.classList.toggle('visible', y > 350);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Shop Filtering, Sorting & Rendering
+    const params = new URLSearchParams(window.location.search);
+    let activeCategory = params.get('cat') || 'Alle';
+    let activeSort = 'default';
+
+    const filterBtns = document.querySelectorAll('.filter-pill-btn');
+    const sortSelect = document.getElementById('shopSort');
+    const shopGrid = document.getElementById('shopGrid');
+    const shopCount = document.getElementById('shopCount');
+
+    function syncFilterButtons() {
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.cat === activeCategory));
+    }
+
+    function renderShop() {
+      if (!window.AH_PRODUCTS) return;
+      let list = activeCategory === 'Alle'
+        ? [...window.AH_PRODUCTS]
+        : window.AH_PRODUCTS.filter(p => p.category === activeCategory);
+
+      if (activeSort === 'popular') list.sort((a, b) => b.popularity - a.popularity);
+      if (activeSort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (activeSort === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+      shopCount.textContent = activeCategory === 'Alle' && list.length === window.AH_PRODUCTS.length
+        ? `Alle ${list.length} resultaten weergegeven`
+        : `${list.length} ${list.length === 1 ? 'resultaat' : 'resultaten'} in ${activeCategory}`;
+
+      shopGrid.innerHTML = list.map(p => `
+        <article class="shop-card">
+          ${p.badge ? `<span class="shop-card-badge">${p.badge}</span>` : ''}
+          <a href="./product.html?slug=${p.id}" class="shop-card-imgwrap">
+            <img src="${p.image}" alt="${p.name}" />
+          </a>
+          <span class="shop-card-cat">${p.category}</span>
+          <h2><a href="./product.html?slug=${p.id}">${p.name}</a></h2>
+          <p class="shop-card-desc">${p.shortDesc}</p>
+          <div class="shop-card-price">${p.priceLabel} <span style="font-size:12px;font-weight:500;color:var(--color-body);">incl. btw</span></div>
+          <div class="shop-card-actions">
+            <button type="button" class="shop-add-btn" data-add-cart="${p.id}">In winkelwagen</button>
+            <a href="./product.html?slug=${p.id}" class="shop-view-link">Bekijk specificaties →</a>
+          </div>
+        </article>
+      `).join('');
+
+      shopGrid.querySelectorAll('[data-add-cart]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (window.AHStore) window.AHStore.addToCart(btn.dataset.addCart, 1, true);
+        });
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        syncFilterButtons();
+        renderShop();
+      });
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      activeSort = e.target.value;
+      renderShop();
+    });
+
+    syncFilterButtons();
+    renderShop();
+
+    // Mobile Drawer & Quote Modal
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    function toggleDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+    }
+    document.getElementById('openDrawer').addEventListener('click', () => toggleDrawer(true));
+    document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+    document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => toggleDrawer(false)));
+
+    const quoteModal = document.getElementById('quoteModal');
+    const qService = document.getElementById('qService');
+    const quoteSuccess = document.getElementById('quoteSuccess');
+    const qConfirm = document.getElementById('qConfirm');
+    document.querySelectorAll('[data-open-quote]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleDrawer(false);
+        quoteSuccess.style.display = 'none';
+        const val = btn.dataset.openQuote || '';
+        const match = Array.from(qService.options).find(o => o.text.toLowerCase().includes(val.split(' ')[0].toLowerCase()));
+        if (match) qService.value = match.value;
+        quoteModal.classList.add('open');
+      });
+    });
+    document.getElementById('closeQuote').addEventListener('click', () => quoteModal.classList.remove('open'));
+    quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) quoteModal.classList.remove('open'); });
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      qConfirm.textContent = qService.value;
+      quoteSuccess.style.display = 'block';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { quoteModal.classList.remove('open'); toggleDrawer(false); }
+    });
+  </script>
+</body>
+</html>

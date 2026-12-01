@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productdetails – AH Company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #234982;
+      --color-secondary: #678FD5;
+      --title-font-color: #0A2540;
+      --tertiary-color: #F4F7FB;
+      --section-offwhite: #F8F9FA;
+      --color-white: #FFFFFF;
+      --color-body: #7B8893;
+      --star-gold: #F2B827;
+      --content-width: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], footer[id] { scroll-margin-top: 125px; }
+    body {
+      margin: 0;
+      font-family: "Manrope", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--color-body);
+      background-color: var(--color-white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    h1, h2, h3, h4, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      background: var(--color-secondary);
+      color: var(--color-white);
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .btn-main:hover {
+      background: var(--color-primary);
+      box-shadow: 2px 2px 20px 0 rgba(29, 29, 31, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-outline-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1.5px solid var(--color-primary);
+      background: #FFFFFF;
+      color: var(--color-primary);
+      transition: all 0.2s ease;
+    }
+    .btn-outline-dark:hover {
+      background: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    /* TOP UTILITY BAR & HEADER */
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+    .site-header.sticky-header-on { position: fixed; }
+    .top-utility-bar {
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 42px;
+      gap: 16px;
+    }
+    .utility-left { display: flex; align-items: center; flex-wrap: wrap; }
+    .utility-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+    .utility-item:first-child { padding-left: 0; }
+    .utility-item:last-child { border-right: none; }
+    .utility-item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.9; }
+    .utility-socials { display: flex; align-items: center; gap: 14px; }
+    .utility-socials a { color: #FFFFFF; opacity: 0.88; display: inline-flex; align-items: center; transition: opacity 0.2s; }
+    .utility-socials a:hover { opacity: 1; color: var(--color-secondary); }
+
+    .main-header-bar { background: transparent; transition: background 0.18s ease, box-shadow 0.18s ease; }
+    .site-header.sticky-header-on .main-header-bar {
+      background: var(--color-white);
+      border-bottom: 1px solid #E5EAF2;
+      box-shadow: 0 4px 18px rgba(10, 37, 64, 0.08);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+    .ah-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+      color: var(--color-white);
+      transition: color 0.15s ease;
+    }
+    .site-header.sticky-header-on .ah-logo { color: #0A2540; }
+    .site-header.sticky-header-on .ah-logo svg path.wave-main { stroke: var(--color-primary); }
+    .site-header.sticky-header-on .ah-logo svg path.wave-accent { stroke: var(--color-secondary); }
+
+    .nav-menu { display: flex; align-items: center; gap: 22px; }
+    .nav-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-white);
+      padding: 8px 0;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-link:hover { color: #E2ECFF; }
+    .nav-link.active { color: #FFFFFF; border-bottom-color: var(--color-secondary); }
+    .site-header.sticky-header-on .nav-link { color: #0A2540; }
+    .site-header.sticky-header-on .nav-link:hover { color: var(--color-primary); }
+    .site-header.sticky-header-on .nav-link.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+    .cart-nav-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .cart-nav-btn:hover { background: var(--color-secondary); border-color: var(--color-secondary); color: #FFFFFF; }
+    .site-header.sticky-header-on .cart-nav-btn { color: #0A2540; border-color: #CBD5E1; background: #F8F9FA; }
+    .cart-badge-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+    }
+    .site-header.sticky-header-on .mobile-menu-btn {
+      color: var(--title-font-color);
+      border-color: #E2E8F0;
+      background: #F8F9FA;
+    }
+
+    /* PRODUCT HERO BREADCRUMB BANNER */
+    .product-hero {
+      position: relative;
+      min-height: 290px;
+      padding-top: 148px;
+      padding-bottom: 54px;
+      background-color: var(--color-primary);
+      background-image: url('./assets/coolair-hero-bg-1.webp');
+      background-size: cover;
+      background-position: center;
+      color: #FFFFFF;
+    }
+    .product-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10, 37, 64, 0.72) 0%, rgba(35, 73, 130, 0.64) 100%);
+      pointer-events: none;
+    }
+    .product-hero-inner {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .product-hero h1 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .breadcrumb-trail {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .breadcrumb-trail a:hover { color: #FFFFFF; text-decoration: underline; }
+
+    /* SINGLE PRODUCT MAIN SECTION */
+    .single-product-section {
+      padding: 72px 0 85px;
+      background: var(--color-white);
+    }
+    .single-product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    /* Gallery Left */
+    .pd-stage {
+      position: relative;
+      background: var(--tertiary-color);
+      border: 1px solid #E5EAF2;
+      border-radius: 18px;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .pd-stage img {
+      max-height: 350px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .pd-stage:hover img { transform: scale(1.03); }
+    .pd-zoom-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #DCE5F2;
+      background: #FFFFFF;
+      color: var(--title-font-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(10, 37, 64, 0.08);
+    }
+    .pd-thumbs {
+      display: flex;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .pd-thumb-btn {
+      width: 82px;
+      height: 82px;
+      padding: 8px;
+      border-radius: 10px;
+      border: 2px solid #E5EAF2;
+      background: var(--tertiary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .pd-thumb-btn.active { border-color: var(--color-primary); background: #FFFFFF; }
+    .pd-thumb-btn img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Summary Right */
+    .pd-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pd-cat-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--tertiary-color);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .pd-cert-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: var(--color-secondary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pd-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--title-font-color);
+      margin-bottom: 10px;
+    }
+    .pd-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--color-body);
+    }
+    .pd-stars { color: var(--star-gold); font-size: 16px; letter-spacing: 2px; }
+    .pd-price-box {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 14px;
+    }
+    .pd-price-note { font-size: 14px; font-weight: 500; color: var(--color-body); }
+    .pd-short-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--color-body);
+      margin-bottom: 24px;
+    }
+
+    /* PolarAir-inspired 3 Highlight Stat Boxes */
+    .pd-highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .pd-highlight-box {
+      background: var(--tertiary-color);
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .pd-highlight-box span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-body);
+      margin-bottom: 2px;
+    }
+    .pd-highlight-box strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--title-font-color);
+    }
+
+    /* Quantity & Action Buttons */
+    .pd-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 0;
+      border-top: 1px solid #E5EAF2;
+      border-bottom: 1px solid #E5EAF2;
+      margin-bottom: 20px;
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .qty-control button {
+      width: 40px;
+      height: 46px;
+      border: none;
+      background: #F8F9FA;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--title-font-color);
+    }
+    .qty-control button:hover { background: var(--tertiary-color); }
+    .qty-control input {
+      width: 50px;
+      height: 46px;
+      border: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--title-font-color);
+      outline: none;
+    }
+
+    .pd-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+    .pd-meta-list strong { color: var(--title-font-color); }
+
+    /* TABS (Beschrijving / Specificaties / Beoordelingen) */
+    .pd-tabs-section {
+      margin-top: 64px;
+      border: 1px solid #E5EAF2;
+      border-radius: 16px;
+      background: var(--color-white);
+      overflow: hidden;
+    }
+    .pd-tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 18px 24px;
+      background: var(--section-offwhite);
+      border-bottom: 1px solid #E5EAF2;
+    }
+    .pd-tab-btn {
+      padding: 10px 22px;
+      border-radius: 8px;
+      border: 1px solid #DCE5F2;
+      background: #FFFFFF;
+      color: var(--title-font-color);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .pd-tab-btn.active {
+      background: var(--title-font-color);
+      border-color: var(--title-font-color);
+      color: #FFFFFF;
+    }
+    .pd-tab-panel { display: none; padding: 30px 26px; }
+    .pd-tab-panel.active { display: block; }
+
+    .pd-check-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .pd-check-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--title-font-color);
+    }
+    .pd-check-list li::before {
+      content: "✓";
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #EFF6FF;
+      color: var(--color-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .specs-table { width: 100%; border-collapse: collapse; }
+    .specs-table th, .specs-table td {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 15px;
+      border-bottom: 1px solid #E5EAF2;
+    }
+    .specs-table tr:nth-child(odd) { background: var(--tertiary-color); }
+    .specs-table th { width: 35%; font-weight: 700; color: var(--title-font-color); }
+
+    .review-card {
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--tertiary-color);
+      border: 1px solid #E5EAF2;
+      margin-bottom: 14px;
+    }
+    .review-form-box {
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+      background: var(--section-offwhite);
+    }
+
+    /* RELATED PRODUCTS */
+    .related-section {
+      padding: 85px 0 95px;
+      background: var(--section-offwhite);
+    }
+    .section-h2 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--title-font-color);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .shop-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .shop-card {
+      background: #FFFFFF;
+      border: 1px solid #E5EAF2;
+      border-radius: 14px;
+      padding: 22px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .shop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(10, 37, 64, 0.08);
+      border-color: var(--color-secondary);
+    }
+    .shop-card-imgwrap {
+      width: 100%;
+      height: 210px;
+      background: var(--tertiary-color);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .shop-card-imgwrap img { max-height: 170px; object-fit: contain; }
+    .shop-card h3 { font-size: 19px; font-weight: 700; color: var(--title-font-color); margin-bottom: 8px; }
+    .shop-card-price { font-size: 17px; font-weight: 800; color: var(--color-primary); margin-bottom: 16px; }
+    .shop-add-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .shop-add-btn:hover { background: var(--color-primary); }
+
+    /* LIGHTBOX */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: rgba(10, 37, 64, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-overlay img {
+      max-width: min(760px, 90vw);
+      max-height: 82vh;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #FFFFFF;
+      color: var(--title-font-color);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    /* PRE-FOOTER, FOOTER, DRAWER & MODAL */
+    .prefooter-strip { background: var(--color-primary); padding: 50px 0 40px; color: #FFFFFF; }
+    .prefooter-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .prefooter-left { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 700; }
+    .prefooter-left svg { color: var(--color-secondary); flex-shrink: 0; }
+    .site-footer { background: var(--title-font-color); color: #CBD5E1; padding: 80px 0 30px; }
+    .footer-upper { display: grid; grid-template-columns: 1.2fr 1fr 1.1fr; gap: 44px; padding-bottom: 44px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+    .footer-socials a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; }
+    .footer-links-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .footer-col h4 { font-size: 18px; font-weight: 700; color: #FFFFFF; margin-bottom: 16px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+    .footer-col a:hover { color: var(--color-secondary); }
+    .footer-info-item { margin-bottom: 18px; }
+    .footer-info-item strong { display: block; color: #FFFFFF; font-size: 15px; margin-bottom: 2px; }
+    .footer-bottom { padding-top: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+    .footer-bottom-links { display: flex; gap: 22px; flex-wrap: wrap; }
+
+    #top-to-bottom {
+      position: fixed; right: 24px; bottom: 24px; z-index: 90;
+      width: 46px; height: 46px; border-radius: 100px; border: none;
+      background: var(--color-primary); color: #FFFFFF; font-size: 20px;
+      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.35);
+      opacity: 0; pointer-events: none; transition: all 0.25s;
+    }
+    #top-to-bottom.visible { opacity: 1; pointer-events: auto; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(10, 37, 64, 0.6); z-index: 120; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 82vw);
+      background: #FFFFFF; z-index: 130; padding: 26px; display: flex; flex-direction: column; gap: 18px;
+      transform: translateX(100%); transition: transform 0.28s ease;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .drawer-links { display: flex; flex-direction: column; gap: 14px; font-weight: 700; color: var(--title-font-color); font-size: 16px; }
+    .modal-overlay { position: fixed; inset: 0; z-index: 140; background: rgba(10, 37, 64, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.open { display: flex; }
+    .modal-card { background: #FFFFFF; border-radius: 12px; max-width: 540px; width: 100%; padding: 26px; position: relative; max-height: 92vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #E2E8F0; background: #F8F9FA; font-size: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 13px; font-weight: 700; color: var(--title-font-color); }
+    .form-field input, .form-field select, .form-field textarea { padding: 10px 12px; border: 1.5px solid #CBD5E1; border-radius: 8px; font-family: inherit; font-size: 14px; }
+    .form-success { display: none; margin-top: 14px; padding: 14px; border-radius: 8px; background: #EFF6FF; border: 1px solid var(--color-secondary); color: var(--title-font-color); font-size: 14px; font-weight: 600; }
+
+    @media (max-width: 1080px) {
+      .nav-menu, .header-cta-desktop { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 992px) {
+      .single-product-grid { grid-template-columns: 1fr; }
+      .shop-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-upper { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .top-utility-bar { display: none; }
+      .product-hero { padding-top: 112px; min-height: 240px; }
+      .pd-highlights-grid, .pd-check-list, .shop-grid-3, .form-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="top-utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <a href="tel:0638387556" class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            06 3838 7556
+          </a>
+          <a href="mailto:alhafni.company1@gmail.com" class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            alhafni.company1@gmail.com
+          </a>
+          <span class="utility-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Nederland • STEK &amp; VCA Gecertificeerd
+          </span>
+        </div>
+        <div class="utility-socials" aria-label="Social media">
+          <a href="#contact" aria-label="Facebook">f</a>
+          <a href="#contact" aria-label="X">𝕏</a>
+          <a href="#contact" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-header-bar">
+      <div class="container header-inner">
+        <a href="./index.html" class="ah-logo">
+          <svg width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path class="wave-main" d="M2 8c5-5 9-5 14 0s9 5 14 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path class="wave-accent" d="M2 16c5-5 9-5 14 0s9 5 14 0" stroke="#678FD5" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>AH Company</span>
+        </a>
+
+        <nav class="nav-menu" aria-label="Hoofdnavigatie">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./index.html#diensten" class="nav-link">Diensten</a>
+          <a href="./index.html#systemen" class="nav-link">Systemen</a>
+          <a href="./index.html#prijzen" class="nav-link">Prijzen</a>
+          <a href="./shop.html" class="nav-link active">Shop</a>
+          <a href="./index.html#projecten" class="nav-link">Projecten</a>
+          <a href="./index.html#faq" class="nav-link">Veelgestelde vragen</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="cart-nav-btn" data-open-cart aria-label="Winkelwagen openen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span class="cart-badge-count">0</span>
+          </button>
+          <button type="button" class="btn-main header-cta-desktop" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+          <button type="button" class="mobile-menu-btn" id="openDrawer" aria-label="Menu">☰</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRODUCT HERO -->
+  <section class="product-hero">
+    <div class="container product-hero-inner">
+      <span class="hero-pill" id="heroCatPill">Airconditioning</span>
+      <h1 id="heroTitle">Daikin Stylish Airconditioning</h1>
+      <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+        <a href="./index.html">Home</a>
+        <span>›</span>
+        <a href="./shop.html">Shop</a>
+        <span>›</span>
+        <span id="heroBreadcrumbName">Daikin Stylish Airconditioning</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAILS -->
+  <main class="single-product-section">
+    <div class="container">
+      <div class="single-product-grid">
+        <!-- Left Gallery -->
+        <div>
+          <div class="pd-stage" id="pdStage">
+            <button type="button" class="pd-zoom-btn" id="pdZoomBtn" aria-label="Afbeelding vergroten">🔍</button>
+            <img id="pdMainImg" src="./assets/coolair-prod-1.webp" alt="Product" />
+          </div>
+          <div class="pd-thumbs" id="pdThumbs"></div>
+        </div>
+
+        <!-- Right Info -->
+        <div>
+          <div class="pd-meta-badges">
+            <span class="pd-cat-badge" id="pdCatBadge">Airconditioning</span>
+            <span class="pd-cert-badge">STEK &amp; VCA Gecertificeerd</span>
+          </div>
+          <h2 class="pd-title" id="pdTitle">Daikin Stylish Airconditioning</h2>
+          <div class="pd-rating-row">
+            <span class="pd-stars">★★★★★</span>
+            <span>4.9 / 5.0 • Inclusief professionele montage</span>
+          </div>
+          <div class="pd-price-box">
+            <span id="pdPrice">Vanaf € 1.800,-</span>
+            <span class="pd-price-note">incl. btw &amp; plaatsing</span>
+          </div>
+          <p class="pd-short-desc" id="pdShortDesc"></p>
+
+          <!-- 3 Technical Highlight Cards -->
+          <div class="pd-highlights-grid" id="pdHighlights"></div>
+
+          <!-- Quantity + CTA Buttons -->
+          <div class="pd-actions-row">
+            <div class="qty-control" aria-label="Aantal">
+              <button type="button" id="qtyDec">-</button>
+              <input type="number" id="qtyInput" value="1" min="1" max="20" aria-label="Aantal stuks" />
+              <button type="button" id="qtyInc">+</button>
+            </div>
+            <button type="button" class="btn-main" id="addToCartBtn">In winkelwagen</button>
+            <button type="button" class="btn-outline-dark" id="productQuoteBtn" data-open-quote="Airconditioning">Offerte met montage aanvragen</button>
+          </div>
+
+          <div class="pd-meta-list" id="pdMetaList"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Description / Specs / Reviews Tabs -->
+      <div class="pd-tabs-section">
+        <div class="pd-tab-nav" role="tablist">
+          <button type="button" class="pd-tab-btn active" data-tab="desc">Beschrijving</button>
+          <button type="button" class="pd-tab-btn" data-tab="specs">Specificaties</button>
+          <button type="button" class="pd-tab-btn" data-tab="reviews">Beoordelingen (<span id="reviewCountLabel">3</span>)</button>
+        </div>
+
+        <div class="pd-tab-panel active" id="tab-desc">
+          <p id="pdFullDesc" style="font-size:16px;line-height:1.8;margin-bottom:16px;"></p>
+          <h3 style="font-size:19px;font-weight:700;color:var(--title-font-color);">Wat zit er inbegrepen bij AH Company?</h3>
+          <ul class="pd-check-list">
+            <li>Vakkundige levering en montage op locatie</li>
+            <li>Volledige leidingwerk &amp; elektrische aansluiting</li>
+            <li>STEK-gecertificeerde inbedrijfstelling en keuring</li>
+            <li>Inclusief btw, garantie &amp; duidelijke gebruikersuitleg</li>
+          </ul>
+        </div>
+
+        <div class="pd-tab-panel" id="tab-specs">
+          <table class="specs-table" id="pdSpecsTable"></table>
+        </div>
+
+        <div class="pd-tab-panel" id="tab-reviews">
+          <div id="reviewsList"></div>
+          <div class="review-form-box">
+            <h4 style="font-size:17px;font-weight:700;color:var(--title-font-color);margin-bottom:10px;">Schrijf een beoordeling</h4>
+            <form id="reviewForm">
+              <div class="form-grid" style="margin-top:8px;">
+                <div class="form-field"><label for="rName">Uw naam *</label><input type="text" id="rName" required placeholder="Bijv. J. Bakker" /></div>
+                <div class="form-field">
+                  <label for="rStars">Waardering</label>
+                  <select id="rStars">
+                    <option value="5">★★★★★ (5 sterren)</option>
+                    <option value="4">★★★★☆ (4 sterren)</option>
+                  </select>
+                </div>
+                <div class="form-field full"><label for="rText">Ervaring *</label><textarea id="rText" rows="2" required placeholder="Deel uw ervaring met AH Company..."></textarea></div>
+              </div>
+              <button type="submit" class="btn-main" style="margin-top:12px;">Beoordeling plaatsen</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- GERELATEERDE PRODUCTEN -->
+  <section class="related-section">
+    <div class="container">
+      <h2 class="section-h2">Gerelateerde producten</h2>
+      <div class="shop-grid-3" id="relatedGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRE-FOOTER CTA -->
+  <section class="prefooter-strip">
+    <div class="container prefooter-inner">
+      <div class="prefooter-left">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>Direct advies nodig? Bel ons of vraag vrijblijvend een offerte aan.</span>
+      </div>
+      <a href="./shop.html" class="btn-main">Terug naar volledige Shop</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-upper">
+        <div>
+          <a href="./index.html" class="ah-logo" style="color:#FFFFFF;margin-bottom:16px;">
+            <svg width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+              <path d="M2 8c5-5 9-5 14 0s9 5 14 0" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+              <path d="M2 16c5-5 9-5 14 0s9 5 14 0" stroke="#678FD5" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span>AH Company</span>
+          </a>
+          <p style="font-size:15px;line-height:1.7;">
+            Uw specialist in klimaatbeheersing, airconditioning, koeltechniek, warmtepompen, CV-installaties en professioneel onderhoud in Nederland.
+          </p>
+          <div class="footer-socials">
+            <a href="#contact" aria-label="Facebook">f</a>
+            <a href="#contact" aria-label="X">𝕏</a>
+            <a href="#contact" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+
+        <div class="footer-links-split">
+          <div class="footer-col">
+            <h4>Navigatie</h4>
+            <ul>
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./index.html#diensten">Diensten</a></li>
+              <li><a href="./index.html#systemen">Systemen</a></li>
+              <li><a href="./index.html#prijzen">Prijzen</a></li>
+              <li><a href="./shop.html">Shop</a></li>
+              <li><a href="./index.html#projecten">Projecten</a></li>
+              <li><a href="./index.html#faq">Veelgestelde vragen</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Producten</h4>
+            <ul>
+              <li><a href="./product.html?slug=daikin-stylish-airco">Daikin Stylish Airco</a></li>
+              <li><a href="./product.html?slug=mitsubishi-electric-airco">Mitsubishi Electric</a></li>
+              <li><a href="./product.html?slug=warmtepomp-inverter-r32">Warmtepomp R32</a></li>
+              <li><a href="./product.html?slug=cv-ketel-installatie">CV-Ketel Pakket</a></li>
+              <li><a href="./product.html?slug=jaarlijks-onderhoud-pakket">Onderhoudspakket</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-info-item">
+            <strong>Direct Contact</strong>
+            <a href="tel:0638387556">06 3838 7556</a>
+          </div>
+          <div class="footer-info-item">
+            <strong>Werkgebied &amp; Registratie</strong>
+            <span>Nederland • KvK nummer 42114151</span>
+          </div>
+          <div class="footer-info-item">
+            <strong>Stuur een bericht</strong>
+            <a href="mailto:alhafni.company1@gmail.com">alhafni.company1@gmail.com</a>
+            <div style="font-size:13px;color:#94A3B8;margin-top:4px;">Btw nummer NL005503803B60</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Copyright 2026 - AH Company | Klimaatbeheersing, Airconditioning, CV Installatie, Onderhoud</span>
+        <div class="footer-bottom-links">
+          <a href="./shop.html">Alle Producten</a>
+          <a href="./index.html#prijzen">Prijzen</a>
+          <a href="./index.html#faq">Veelgestelde vragen</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox-overlay" id="pdLightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="closeLightbox" aria-label="Sluiten">×</button>
+    <img id="lightboxImg" src="./assets/coolair-prod-1.webp" alt="Vergrote productfoto" />
+  </div>
+
+  <button type="button" id="top-to-bottom" aria-label="Terug naar boven">↑</button>
+
+  <!-- MOBILE DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E8F0;padding-bottom:14px;">
+      <strong style="color:var(--title-font-color);font-size:18px;">AH Company</strong>
+      <button type="button" id="closeDrawer" style="width:36px;height:36px;border:1px solid #E2E8F0;background:#F8F9FA;border-radius:8px;font-size:18px;">×</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="./index.html" class="drawer-link">Home</a>
+      <a href="./index.html#diensten" class="drawer-link">Diensten</a>
+      <a href="./index.html#systemen" class="drawer-link">Systemen</a>
+      <a href="./index.html#prijzen" class="drawer-link">Prijzen</a>
+      <a href="./shop.html" class="drawer-link">Shop</a>
+      <a href="./index.html#projecten" class="drawer-link">Projecten</a>
+      <a href="./index.html#faq" class="drawer-link">Veelgestelde vragen</a>
+    </nav>
+    <button type="button" class="btn-main" style="margin-top:auto;" data-open-quote="Algemene offerte">Offerte aanvragen</button>
+  </aside>
+
+  <!-- QUOTE MODAL -->
+  <div class="modal-overlay" id="quoteModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeQuote" aria-label="Sluiten">×</button>
+      <h3 style="font-size:22px;font-weight:700;color:var(--title-font-color);margin-bottom:6px;">Offerte aanvragen</h3>
+      <p style="font-size:14px;">Vraag vrijblijvend montage-advies aan voor dit product.</p>
+      <form id="quoteForm">
+        <div class="form-grid">
+          <div class="form-field"><label for="qName">Naam *</label><input type="text" id="qName" required placeholder="Uw naam" /></div>
+          <div class="form-field"><label for="qPhone">Telefoonnummer *</label><input type="tel" id="qPhone" required placeholder="06 ..." /></div>
+          <div class="form-field"><label for="qEmail">E-mailadres *</label><input type="email" id="qEmail" required placeholder="naam@voorbeeld.nl" /></div>
+          <div class="form-field">
+            <label for="qService">Dienst</label>
+            <select id="qService">
+              <option>Koeltechniek</option>
+              <option>Airconditioning (Vanaf € 1.800,-)</option>
+              <option>Warmtepomp (Vanaf € 3.500,-)</option>
+              <option>CV Installatie (Vanaf € 2.000,-)</option>
+              <option>Onderhoud (Vanaf € 150,-)</option>
+              <option>Algemene offerte</option>
+            </select>
+          </div>
+          <div class="form-field full"><label for="qMsg">Opmerking</label><textarea id="qMsg" rows="2" placeholder="Gewenste ruimte of datum..."></textarea></div>
+        </div>
+        <button type="submit" class="btn-main" style="width:100%;margin-top:16px;">Verstuur aanvraag</button>
+        <div class="form-success" id="quoteSuccess">Bedankt! Uw aanvraag voor <strong id="qConfirm"></strong> is geregistreerd voor <strong>alhafni.company1@gmail.com</strong>.</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./store.js"></script>
+  <script>
+    // Sticky Header & Scroll Top
+    const siteHeader = document.getElementById('siteHeader');
+    const topBtn = document.getElementById('top-to-bottom');
+    function onScroll() {
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      siteHeader.classList.toggle('sticky-header-on', y > 40);
+      topBtn.classList.toggle('visible', y > 350);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Hydrate Single Product from URL slug
+    const slug = new URLSearchParams(window.location.search).get('slug') || 'daikin-stylish-airco';
+    const product = window.AHStore ? window.AHStore.getProduct(slug) : window.AH_PRODUCTS[0];
+
+    document.title = `${product.name} – AH Company`;
+    document.getElementById('heroCatPill').textContent = product.category;
+    document.getElementById('heroTitle').textContent = product.name;
+    document.getElementById('heroBreadcrumbName').textContent = product.name;
+    document.getElementById('pdCatBadge').textContent = product.category;
+    document.getElementById('pdTitle').textContent = product.name;
+    document.getElementById('pdPrice').textContent = product.priceLabel;
+    document.getElementById('pdShortDesc').textContent = product.shortDesc;
+    document.getElementById('pdFullDesc').textContent = product.description;
+    document.getElementById('productQuoteBtn').dataset.openQuote = `${product.category} (${product.priceLabel})`;
+
+    // Main image & gallery thumbs
+    const mainImg = document.getElementById('pdMainImg');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const pdThumbs = document.getElementById('pdThumbs');
+    const gallery = product.gallery && product.gallery.length ? product.gallery : [product.image];
+
+    function setMainImage(src) {
+      mainImg.src = src;
+      mainImg.alt = product.name;
+      lightboxImg.src = src;
+      Array.from(pdThumbs.children).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.src === src);
+      });
+    }
+
+    pdThumbs.innerHTML = gallery.map((src, idx) => `
+      <button type="button" class="pd-thumb-btn ${idx === 0 ? 'active' : ''}" data-src="${src}" aria-label="Afbeelding ${idx + 1}">
+        <img src="${src}" alt="${product.name} weergave ${idx + 1}" />
+      </button>
+    `).join('');
+    pdThumbs.querySelectorAll('.pd-thumb-btn').forEach(btn => {
+      btn.addEventListener('click', () => setMainImage(btn.dataset.src));
+    });
+    setMainImage(gallery[0]);
+
+    // 3 Highlight stat boxes
+    document.getElementById('pdHighlights').innerHTML = (product.highlights || []).map(h => `
+      <div class="pd-highlight-box">
+        <span>${h.label}</span>
+        <strong>${h.value}</strong>
+      </div>
+    `).join('');
+
+    // Meta info
+    document.getElementById('pdMetaList').innerHTML = `
+      <div><strong>Categorie:</strong> <a href="./shop.html?cat=${encodeURIComponent(product.category)}" style="color:var(--color-primary);">${product.category}</a></div>
+      <div><strong>Merk / Uitvoering:</strong> ${product.brand}</div>
+      <div><strong>Werkgebied:</strong> Heel Nederland • KvK 42114151</div>
+    `;
+
+    // Specs table
+    document.getElementById('pdSpecsTable').innerHTML = (product.specs || []).map(([k, v]) => `
+      <tr><th>${k}</th><td>${v}</td></tr>
+    `).join('');
+
+    // Quantity & Add to Cart
+    const qtyInput = document.getElementById('qtyInput');
+    document.getElementById('qtyDec').addEventListener('click', () => {
+      qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+    });
+    document.getElementById('qtyInc').addEventListener('click', () => {
+      qtyInput.value = Math.min(20, (parseInt(qtyInput.value, 10) || 1) + 1);
+    });
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      if (window.AHStore) window.AHStore.addToCart(product.id, qty, true);
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.pd-tab-btn');
+    const tabPanels = document.querySelectorAll('.pd-tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+      });
+    });
+
+    // Reviews
+    const initialReviews = [
+      { name: 'Jeroen van Dijk', stars: 5, text: 'Zeer nette installatie door de monteurs van AH Company. Alles netjes afgewerkt en fluisterstil in gebruik.' },
+      { name: 'Sander Vermeulen', stars: 5, text: 'Duidelijke offerte vooraf, snelle levering en STEK-gekeurd opgeleverd volgens afspraak.' },
+      { name: 'Marieke de Vries', stars: 5, text: 'Fijn advies over het vermogen en een keurige uitleg bij de oplevering. Aanrader!' }
+    ];
+    function renderReviews() {
+      document.getElementById('reviewCountLabel').textContent = initialReviews.length;
+      document.getElementById('reviewsList').innerHTML = initialReviews.map(r => `
+        <div class="review-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="color:var(--title-font-color);">${r.name}</strong>
+            <span style="color:var(--star-gold);">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>
+          </div>
+          <p style="font-size:14px;">${r.text}</p>
+        </div>
+      `).join('');
+    }
+    renderReviews();
+    document.getElementById('reviewForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      initialReviews.unshift({
+        name: document.getElementById('rName').value.trim(),
+        stars: parseInt(document.getElementById('rStars').value, 10) || 5,
+        text: document.getElementById('rText').value.trim()
+      });
+      e.target.reset();
+      renderReviews();
+    });
+
+    // Related Products
+    const related = window.AH_PRODUCTS.filter(p => p.id !== product.id).slice(0, 3);
+    const relatedGrid = document.getElementById('relatedGrid');
+    relatedGrid.innerHTML = related.map(p => `
+      <article class="shop-card">
+        <a href="./product.html?slug=${p.id}" class="shop-card-imgwrap">
+          <img src="${p.image}" alt="${p.name}" />
+        </a>
+        <h3><a href="./product.html?slug=${p.id}">${p.name}</a></h3>
+        <div class="shop-card-price">${p.priceLabel}</div>
+        <button type="button" class="shop-add-btn" data-add-rel="${p.id}">In winkelwagen</button>
+      </article>
+    `).join('');
+    relatedGrid.querySelectorAll('[data-add-rel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (window.AHStore) window.AHStore.addToCart(btn.dataset.addRel, 1, true);
+      });
+    });
+
+    // Lightbox
+    const pdLightbox = document.getElementById('pdLightbox');
+    document.getElementById('pdStage').addEventListener('click', () => pdLightbox.classList.add('open'));
+    document.getElementById('pdZoomBtn').addEventListener('click', (e) => { e.stopPropagation(); pdLightbox.classList.add('open'); });
+    document.getElementById('closeLightbox').addEventListener('click', () => pdLightbox.classList.remove('open'));
+    pdLightbox.addEventListener('click', (e) => { if (e.target === pdLightbox) pdLightbox.classList.remove('open'); });
+
+    // Mobile Drawer & Quote Modal
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    function toggleDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+    }
+    document.getElementById('openDrawer').addEventListener('click', () => toggleDrawer(true));
+    document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
+    drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+    document.querySelectorAll('.drawer-link').forEach(l => l.addEventListener('click', () => toggleDrawer(false)));
+
+    const quoteModal = document.getElementById('quoteModal');
+    const qService = document.getElementById('qService');
+    const quoteSuccess = document.getElementById('quoteSuccess');
+    const qConfirm = document.getElementById('qConfirm');
+    document.querySelectorAll('[data-open-quote]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleDrawer(false);
+        quoteSuccess.style.display = 'none';
+        const val = btn.dataset.openQuote || '';
+        const match = Array.from(qService.options).find(o => o.text.toLowerCase().includes(val.split(' ')[0].toLowerCase()));
+        if (match) qService.value = match.value;
+        quoteModal.classList.add('open');
+      });
+    });
+    document.getElementById('closeQuote').addEventListener('click', () => quoteModal.classList.remove('open'));
+    quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) quoteModal.classList.remove('open'); });
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      qConfirm.textContent = qService.value;
+      quoteSuccess.style.display = 'block';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        pdLightbox.classList.remove('open');
+        quoteModal.classList.remove('open');
+        toggleDrawer(false);
+      }
+    });
+  </script>
+</body>
+</html>
