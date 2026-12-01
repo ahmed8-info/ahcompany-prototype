@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shop – AH Company | Airco, Warmtepomp &amp; Verwarming</title>
+  <title>Shop – AH Company | Klimaatbeheersing &amp; Verwarming</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,7 +16,6 @@
       --section-offwhite: #F8F9FA;
       --color-white: #FFFFFF;
       --color-body: #7B8893;
-      --star-gold: #F2B827;
       --content-width: 1200px;
     }
 
@@ -28,7 +27,7 @@
       font-family: "Manrope", Helvetica, Arial, sans-serif;
       font-size: 16px;
       font-weight: 400;
-      line-height: 1.8;
+      line-height: 1.75;
       color: var(--color-body);
       background-color: var(--color-white);
       -webkit-font-smoothing: antialiased;
@@ -63,7 +62,7 @@
     }
     .btn-main:hover {
       background: var(--color-primary);
-      box-shadow: 2px 2px 20px 0 rgba(29, 29, 31, 0.35);
+      box-shadow: 2px 2px 20px 0 rgba(29, 29, 31, 0.25);
       transform: translateY(-1px);
     }
 
@@ -202,12 +201,11 @@
       background: #F8F9FA;
     }
 
-    /* COOLAIR SHOP HERO BREADCRUMB BANNER */
+    /* SLIM CALM SHOP HEADER BANNER */
     .shop-hero {
       position: relative;
-      min-height: 368px;
-      padding-top: 158px;
-      padding-bottom: 84px;
+      padding-top: 162px;
+      padding-bottom: 52px;
       background-color: var(--color-primary);
       background-image: url('./assets/coolair-hero-bg-1.webp');
       background-size: cover;
@@ -218,124 +216,88 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(10, 37, 64, 0.68) 0%, rgba(35, 73, 130, 0.62) 100%);
+      background: linear-gradient(135deg, rgba(10, 37, 64, 0.72) 0%, rgba(35, 73, 130, 0.65) 100%);
       pointer-events: none;
     }
-    .shop-hero-grid {
+    .shop-hero-inner {
       position: relative;
       z-index: 2;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 24px;
-    }
-    .hero-pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      gap: 16px;
     }
     .shop-hero h1 {
-      font-size: clamp(36px, 4.5vw, 52px);
+      font-size: clamp(34px, 4vw, 44px);
       font-weight: 800;
       line-height: 1.1;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: #FFFFFF;
-      margin-bottom: 10px;
     }
     .breadcrumb-trail {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 14px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .breadcrumb-trail a:hover { color: #FFFFFF; text-decoration: underline; }
-    .shop-hero-tagline {
-      max-width: 390px;
-      font-size: 16px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
-      text-align: right;
+      color: rgba(255, 255, 255, 0.8);
     }
-    .hero-overlap-badge {
-      position: absolute;
-      left: 50%;
-      bottom: -36px;
-      transform: translateX(-50%);
-      z-index: 5;
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--color-primary);
-      border: 4px solid #FFFFFF;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 12px 28px rgba(10, 37, 64, 0.22);
-    }
+    .breadcrumb-trail a:hover { color: #FFFFFF; }
 
-    /* SHOP ARCHIVE SECTION */
+    /* CLEAN MINIMAL SHOP ARCHIVE */
     .shop-main-section {
-      padding: 86px 0 105px;
+      padding: 64px 0 105px;
       background: var(--color-white);
     }
-    .shop-filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 26px;
-      justify-content: center;
-    }
-    .filter-pill-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1.5px solid #DCE5F2;
-      background: var(--tertiary-color);
-      color: var(--title-font-color);
-      font-size: 14px;
-      font-weight: 700;
-      transition: all 0.2s ease;
-    }
-    .filter-pill-btn:hover {
-      border-color: var(--color-secondary);
-      color: var(--color-primary);
-    }
-    .filter-pill-btn.active {
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-      color: #FFFFFF;
-    }
-
-    .shop-toolbar {
+    .shop-controls-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 22px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid #EEF2F7;
+    }
+    .shop-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--color-body);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .filter-pill-btn:hover {
+      background: var(--tertiary-color);
+      color: var(--title-font-color);
+    }
+    .filter-pill-btn.active {
+      background: var(--tertiary-color);
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .shop-meta-sort {
+      display: flex;
+      align-items: center;
       gap: 16px;
-      padding: 16px 20px;
-      background: var(--section-offwhite);
-      border: 1px solid #E5EAF2;
-      border-radius: 12px;
-      margin-bottom: 34px;
     }
     .shop-count {
       font-size: 14px;
-      font-weight: 600;
-      color: var(--title-font-color);
+      color: var(--color-body);
     }
     .shop-sort-select {
-      padding: 9px 14px;
+      padding: 8px 14px;
       border-radius: 8px;
-      border: 1.5px solid #CBD5E1;
+      border: 1px solid #E2E8F0;
       background: #FFFFFF;
       color: var(--title-font-color);
       font-family: inherit;
@@ -345,116 +307,67 @@
     }
     .shop-sort-select:focus { border-color: var(--color-secondary); }
 
-    /* CoolAir 3-Column Shop Grid */
+    /* CALM, SOFT, AIRY 3-COLUMN CARDS (4 ELEMENTS ONLY) */
     .shop-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
+      gap: 44px 30px;
     }
     .shop-card {
-      background: #FFFFFF;
-      border: 1px solid #E5EAF2;
-      border-radius: 14px;
-      padding: 24px 22px 26px;
       display: flex;
       flex-direction: column;
+      align-items: center;
       text-align: center;
-      position: relative;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .shop-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(10, 37, 64, 0.08);
-      border-color: var(--color-secondary);
-    }
-    .shop-card-badge {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      z-index: 2;
-      background: #FFFFFF;
-      border: 1px solid #DCE5F2;
-      color: var(--color-primary);
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 4px 10px;
-      border-radius: 999px;
     }
     .shop-card-imgwrap {
       width: 100%;
-      height: 250px;
+      height: 265px;
       background: var(--tertiary-color);
-      border-radius: 12px;
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      margin-bottom: 20px;
+      padding: 34px;
+      margin-bottom: 18px;
       overflow: hidden;
+      transition: background 0.25s ease;
     }
+    .shop-card:hover .shop-card-imgwrap { background: #EDF2FA; }
     .shop-card-imgwrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: transform 0.3s ease;
+      transition: transform 0.35s ease;
     }
     .shop-card:hover .shop-card-imgwrap img { transform: scale(1.04); }
-    .shop-card-cat {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--color-secondary);
-      margin-bottom: 6px;
-    }
     .shop-card h2 {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--title-font-color);
       line-height: 1.35;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .shop-card h2 a:hover { color: var(--color-secondary); }
-    .shop-card-desc {
-      font-size: 14px;
-      line-height: 1.6;
-      color: var(--color-body);
-      margin-bottom: 14px;
-    }
     .shop-card-price {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 600;
       color: var(--color-primary);
-      margin-bottom: 18px;
-    }
-    .shop-card-actions {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      margin-bottom: 16px;
     }
     .shop-add-btn {
-      width: 100%;
-      padding: 12px 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
       border-radius: 8px;
       border: none;
       background: var(--color-secondary);
       color: #FFFFFF;
       font-size: 14px;
       font-weight: 700;
-      transition: all 0.2s ease;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
     .shop-add-btn:hover { background: var(--color-primary); }
-    .shop-view-link {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--title-font-color);
-      padding: 4px 0;
-      transition: color 0.2s;
-    }
-    .shop-view-link:hover { color: var(--color-secondary); }
 
     /* PRE-FOOTER & FOOTER */
     .prefooter-strip {
@@ -513,7 +426,6 @@
     }
     .footer-bottom-links { display: flex; gap: 22px; flex-wrap: wrap; }
 
-    /* SCROLL TOP, DRAWER & MODAL */
     #top-to-bottom {
       position: fixed; right: 24px; bottom: 24px; z-index: 90;
       width: 46px; height: 46px; border-radius: 100px; border: none;
@@ -571,15 +483,15 @@
     }
     @media (max-width: 767px) {
       .top-utility-bar { display: none; }
-      .shop-hero { padding-top: 118px; min-height: 310px; }
-      .shop-hero-tagline { text-align: left; }
+      .shop-hero { padding-top: 118px; padding-bottom: 38px; }
+      .shop-controls-bar { flex-direction: column; align-items: stretch; }
+      .shop-meta-sort { justify-content: space-between; }
       .shop-grid-3, .form-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
 <body>
 
-  <!-- TOP UTILITY BAR & MAIN HEADER -->
   <header class="site-header" id="siteHeader">
     <div class="top-utility-bar">
       <div class="container utility-inner">
@@ -637,49 +549,33 @@
     </div>
   </header>
 
-  <!-- SHOP BREADCRUMB HERO -->
+  <!-- CALM SLIM HERO -->
   <section class="shop-hero">
-    <div class="container shop-hero-grid">
-      <div>
-        <span class="hero-pill">Onze Webshop</span>
-        <h1>Shop</h1>
-        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
-          <a href="./index.html">Home</a>
-          <span>›</span>
-          <span>Shop</span>
-        </nav>
-      </div>
-      <p class="shop-hero-tagline">
-        Kies uw airco, warmtepomp, CV-installatie of onderhoudspakket — altijd vakkundig geplaatst door AH Company.
-      </p>
-    </div>
-
-    <!-- CoolAir Bottom-Center Overlapping Cart Icon -->
-    <div class="hero-overlap-badge" aria-hidden="true">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
-        <path d="M3 6h18"/>
-        <path d="M16 10a4 4 0 0 1-8 0"/>
-      </svg>
+    <div class="container shop-hero-inner">
+      <h1>Shop</h1>
+      <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+        <a href="./index.html">Home</a>
+        <span>›</span>
+        <span>Shop</span>
+      </nav>
     </div>
   </section>
 
-  <!-- MAIN SHOP ARCHIVE -->
+  <!-- CLEAN SHOP GRID -->
   <main class="shop-main-section">
     <div class="container">
-      <div class="shop-filter-pills" id="shopFilterPills" role="tablist" aria-label="Filter op categorie">
-        <button type="button" class="filter-pill-btn active" data-cat="Alle">Alle</button>
-        <button type="button" class="filter-pill-btn" data-cat="Airconditioning">Airconditioning</button>
-        <button type="button" class="filter-pill-btn" data-cat="Warmtepomp">Warmtepomp</button>
-        <button type="button" class="filter-pill-btn" data-cat="CV Installatie">CV Installatie</button>
-        <button type="button" class="filter-pill-btn" data-cat="Koeltechniek">Koeltechniek</button>
-        <button type="button" class="filter-pill-btn" data-cat="Onderhoud">Onderhoud</button>
-      </div>
+      <div class="shop-controls-bar">
+        <div class="shop-filter-pills" id="shopFilterPills" role="tablist" aria-label="Filter op categorie">
+          <button type="button" class="filter-pill-btn active" data-cat="Alle">Alle</button>
+          <button type="button" class="filter-pill-btn" data-cat="Airconditioning">Airconditioning</button>
+          <button type="button" class="filter-pill-btn" data-cat="Warmtepomp">Warmtepomp</button>
+          <button type="button" class="filter-pill-btn" data-cat="CV Installatie">CV Installatie</button>
+          <button type="button" class="filter-pill-btn" data-cat="Koeltechniek">Koeltechniek</button>
+          <button type="button" class="filter-pill-btn" data-cat="Onderhoud">Onderhoud</button>
+        </div>
 
-      <div class="shop-toolbar">
-        <div class="shop-count" id="shopCount">Alle 6 resultaten weergegeven</div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <label for="shopSort" style="font-size:13px;font-weight:700;color:var(--title-font-color);">Sorteren:</label>
+        <div class="shop-meta-sort">
+          <span class="shop-count" id="shopCount">6 producten</span>
           <select id="shopSort" class="shop-sort-select" aria-label="Producten sorteren">
             <option value="default">Standaard sortering</option>
             <option value="popular">Populariteit</option>
@@ -693,7 +589,6 @@
     </div>
   </main>
 
-  <!-- PRE-FOOTER CTA STRIP -->
   <section class="prefooter-strip">
     <div class="container prefooter-inner">
       <div class="prefooter-left">
@@ -704,7 +599,6 @@
     </div>
   </section>
 
-  <!-- FOOTER (#0A2540) -->
   <footer class="site-footer" id="contact">
     <div class="container">
       <div class="footer-upper">
@@ -743,10 +637,10 @@
             <h4>Producten</h4>
             <ul>
               <li><a href="./product.html?slug=daikin-stylish-airco">Daikin Stylish Airco</a></li>
-              <li><a href="./product.html?slug=mitsubishi-electric-airco">Mitsubishi Electric</a></li>
-              <li><a href="./product.html?slug=warmtepomp-inverter-r32">Warmtepomp R32</a></li>
-              <li><a href="./product.html?slug=cv-ketel-installatie">CV-Ketel Pakket</a></li>
-              <li><a href="./product.html?slug=jaarlijks-onderhoud-pakket">Onderhoudspakket</a></li>
+              <li><a href="./product.html?slug=mitsubishi-electric-airco">Mitsubishi Electric Airco</a></li>
+              <li><a href="./product.html?slug=warmtepomp-inverter-r32">Warmtepomp Inverter R32</a></li>
+              <li><a href="./product.html?slug=cv-ketel-installatie">CV-Ketel Compleet</a></li>
+              <li><a href="./product.html?slug=jaarlijks-onderhoud-pakket">Jaarlijks Onderhoud</a></li>
             </ul>
           </div>
         </div>
@@ -783,7 +677,6 @@
 
   <button type="button" id="top-to-bottom" aria-label="Terug naar boven">↑</button>
 
-  <!-- MOBILE DRAWER -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="mobile-drawer" id="mobileDrawer">
     <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E8F0;padding-bottom:14px;">
@@ -802,7 +695,6 @@
     <button type="button" class="btn-main" style="margin-top:auto;" data-open-quote="Algemene offerte">Offerte aanvragen</button>
   </aside>
 
-  <!-- QUOTE MODAL -->
   <div class="modal-overlay" id="quoteModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button type="button" class="modal-close" id="closeQuote" aria-label="Sluiten">×</button>
@@ -834,7 +726,6 @@
 
   <script src="./store.js"></script>
   <script>
-    // Sticky Header & Scroll Top
     const siteHeader = document.getElementById('siteHeader');
     const topBtn = document.getElementById('top-to-bottom');
     function onScroll() {
@@ -846,7 +737,6 @@
     onScroll();
     topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Shop Filtering, Sorting & Rendering
     const params = new URLSearchParams(window.location.search);
     let activeCategory = params.get('cat') || 'Alle';
     let activeSort = 'default';
@@ -870,24 +760,16 @@
       if (activeSort === 'price-asc') list.sort((a, b) => a.price - b.price);
       if (activeSort === 'price-desc') list.sort((a, b) => b.price - a.price);
 
-      shopCount.textContent = activeCategory === 'Alle' && list.length === window.AH_PRODUCTS.length
-        ? `Alle ${list.length} resultaten weergegeven`
-        : `${list.length} ${list.length === 1 ? 'resultaat' : 'resultaten'} in ${activeCategory}`;
+      shopCount.textContent = `${list.length} ${list.length === 1 ? 'product' : 'producten'}`;
 
       shopGrid.innerHTML = list.map(p => `
         <article class="shop-card">
-          ${p.badge ? `<span class="shop-card-badge">${p.badge}</span>` : ''}
           <a href="./product.html?slug=${p.id}" class="shop-card-imgwrap">
             <img src="${p.image}" alt="${p.name}" />
           </a>
-          <span class="shop-card-cat">${p.category}</span>
           <h2><a href="./product.html?slug=${p.id}">${p.name}</a></h2>
-          <p class="shop-card-desc">${p.shortDesc}</p>
-          <div class="shop-card-price">${p.priceLabel} <span style="font-size:12px;font-weight:500;color:var(--color-body);">incl. btw</span></div>
-          <div class="shop-card-actions">
-            <button type="button" class="shop-add-btn" data-add-cart="${p.id}">In winkelwagen</button>
-            <a href="./product.html?slug=${p.id}" class="shop-view-link">Bekijk specificaties →</a>
-          </div>
+          <div class="shop-card-price">${p.priceLabel}</div>
+          <button type="button" class="shop-add-btn" data-add-cart="${p.id}">In winkelwagen</button>
         </article>
       `).join('');
 
@@ -914,7 +796,6 @@
     syncFilterButtons();
     renderShop();
 
-    // Mobile Drawer & Quote Modal
     const mobileDrawer = document.getElementById('mobileDrawer');
     const drawerBackdrop = document.getElementById('drawerBackdrop');
     function toggleDrawer(open) {

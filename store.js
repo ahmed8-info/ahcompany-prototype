@@ -2,12 +2,11 @@
 window.AH_PRODUCTS = [
   {
     id: 'daikin-stylish-airco',
-    name: 'Daikin Stylish Airconditioning',
+    name: 'Daikin Stylish Airco',
     category: 'Airconditioning',
     brand: 'Daikin',
     price: 1800,
     priceLabel: 'Vanaf € 1.800,-',
-    badge: 'Uitgelicht',
     featured: true,
     popularity: 98,
     rating: 5,
@@ -17,29 +16,24 @@ window.AH_PRODUCTS = [
       './assets/coolair-ac-cutout-1.webp',
       './assets/coolair-cta-ac.webp'
     ],
-    shortDesc: 'Stijlvolle Daikin split-airconditioning voor koeling en verwarming, inclusief levering, professionele montage, aansluiting en keuring.',
-    description: 'De Daikin Stylish combineert een strak interieurontwerp met fluisterstille prestaties en een hoog rendement. AH Company levert en installeert het systeem compleet, inclusief vakkundige muurdoorvoer, leidingwerk, elektrische aansluiting en STEK-gecertificeerde inbedrijfstelling.',
-    highlights: [
-      { label: 'Koelmiddel', value: 'Inverter R32' },
-      { label: 'Montage', value: 'Inclusief keuring' },
-      { label: 'BTW', value: 'Inclusief btw' }
-    ],
+    shortDesc: 'Fluisterstille Daikin split-airconditioning voor koelen en verwarmen, inclusief complete montage en keuring.',
+    description: 'De Daikin Stylish combineert een slank ontwerp met stille prestaties en een hoog rendement. AH Company verzorgt levering, leidingwerk, elektrische aansluiting en STEK-gecertificeerde oplevering.',
+    highlights: ['Inverter R32', 'Incl. montage & keuring', 'Incl. btw'],
     specs: [
       ['Merk & Model', 'Daikin Stylish'],
       ['Functie', 'Koelen & Verwarmen'],
-      ['Inbegrepen', 'Levering, installatie, aansluiting & keuring'],
-      ['Prijsindicatie', 'Vanaf € 1.800,- inclusief btw'],
+      ['Inbegrepen', 'Levering, installatie en keuring'],
+      ['Prijsindicatie', 'Vanaf € 1.800,- incl. btw'],
       ['Certificering', 'STEK & VCA Gecertificeerd']
     ]
   },
   {
     id: 'mitsubishi-electric-airco',
-    name: 'Mitsubishi Electric Airconditioning',
+    name: 'Mitsubishi Electric Airco',
     category: 'Airconditioning',
     brand: 'Mitsubishi Electric',
     price: 1800,
     priceLabel: 'Vanaf € 1.800,-',
-    badge: 'Populaire keuze',
     featured: true,
     popularity: 95,
     rating: 5,
@@ -49,18 +43,14 @@ window.AH_PRODUCTS = [
       './assets/coolair-ac-cutout-2.webp',
       './assets/coolair-service-2.webp'
     ],
-    shortDesc: 'Betrouwbare Mitsubishi Electric split-unit met hoog rendement, geschikt voor slaapkamers, woonkamers en kantoren.',
-    description: 'Mitsubishi Electric staat bekend om zijn stille werking, lange levensduur en betrouwbare klimaatregeling. Inclusief deskundige montage door onze STEK- en VCA-gecertificeerde monteurs, volledige opleveringscontrole en uitleg bij gebruik.',
-    highlights: [
-      { label: 'Merk', value: 'Mitsubishi Electric' },
-      { label: 'Toepassing', value: 'Woning & Kantoor' },
-      { label: 'Service', value: 'Montage & Keuring' }
-    ],
+    shortDesc: 'Betrouwbare Mitsubishi Electric split-unit met hoog rendement voor woning en kantoor.',
+    description: 'Stil, duurzaam en energiezuinig klimaatcomfort voor elk seizoen. Inclusief vakkundige plaatsing door onze STEK- en VCA-gecertificeerde monteurs.',
+    highlights: ['Mitsubishi Electric', 'Woning & Kantoor', 'Incl. montage'],
     specs: [
       ['Merk', 'Mitsubishi Electric'],
-      ['Functie', 'Efficiënte koeling en verwarming'],
-      ['Inbegrepen', 'Levering, installatie, aansluiting & keuring'],
-      ['Prijsindicatie', 'Vanaf € 1.800,- inclusief btw'],
+      ['Functie', 'Koelen en verwarmen'],
+      ['Inbegrepen', 'Levering, installatie en keuring'],
+      ['Prijsindicatie', 'Vanaf € 1.800,- incl. btw'],
       ['Certificering', 'STEK & VCA Gecertificeerd']
     ]
   },
@@ -71,7 +61,6 @@ window.AH_PRODUCTS = [
     brand: 'Inverter R32',
     price: 3500,
     priceLabel: 'Vanaf € 3.500,-',
-    badge: 'Inverter R32',
     featured: true,
     popularity: 92,
     rating: 5,
@@ -81,29 +70,24 @@ window.AH_PRODUCTS = [
       './assets/coolair-service-3.webp',
       './assets/coolair-prod-3.webp'
     ],
-    shortDesc: 'Energiezuinig warmtepompsysteem voor duurzame verwarming en koeling. Geschikt voor vloerverwarming en radiatoren.',
-    description: 'Stap over op duurzaam en energiezuinig verwarmen met een Inverter R32 warmtepompsysteem van AH Company. Geschikt voor zowel vloerverwarming als bestaande radiatoren en geleverd inclusief btw en garantie.',
-    highlights: [
-      { label: 'Technologie', value: 'Inverter R32' },
-      { label: 'Aansluiting', value: 'Vloer & Radiatoren' },
-      { label: 'Garantie', value: 'Incl. btw & garantie' }
-    ],
+    shortDesc: 'Energiezuinige warmtepomp voor vloerverwarming en radiatoren, inclusief btw en garantie.',
+    description: 'Duurzaam verwarmen en koelen met een modern Inverter R32 systeem. Vakkundig aangesloten en afgesteld op uw woning.',
+    highlights: ['Inverter R32', 'Vloer & Radiatoren', 'Incl. btw & garantie'],
     specs: [
       ['Systeem', 'Warmtepomp Inverter R32'],
       ['Geschikt voor', 'Vloerverwarming en radiatoren'],
-      ['Doel', 'Duurzame verwarming en koeling'],
-      ['Prijsindicatie', 'Vanaf € 3.500,- inclusief btw'],
+      ['Doel', 'Duurzaam verwarmen en koelen'],
+      ['Prijsindicatie', 'Vanaf € 3.500,- incl. btw'],
       ['Garantie', 'Inclusief btw en garantie']
     ]
   },
   {
     id: 'cv-ketel-installatie',
-    name: 'CV-Ketel Compleet Pakket',
+    name: 'CV-Ketel Compleet',
     category: 'CV Installatie',
     brand: 'Nefit / Buderus',
     price: 2000,
     priceLabel: 'Vanaf € 2.000,-',
-    badge: 'Verwarming',
     featured: true,
     popularity: 90,
     rating: 5,
@@ -112,29 +96,23 @@ window.AH_PRODUCTS = [
       './assets/coolair-prod-5.webp',
       './assets/coolair-service-1.webp'
     ],
-    shortDesc: 'Installatie en aansluiting van centrale verwarming (CV-ketel) door ervaren vakmensen, inclusief btw en garantie.',
-    description: 'Wij verzorgen de complete vervanging of nieuwe plaatsing van uw CV-installatie. Inclusief nette aansluiting van leidingwerk, expansievat en inbedrijfstelling voor betrouwbaar warmtecomfort in huis.',
-    highlights: [
-      { label: 'Systeem', value: 'Centrale Verwarming' },
-      { label: 'Montage', value: 'Incl. aansluiting' },
-      { label: 'Garantie', value: 'Incl. btw & garantie' }
-    ],
+    shortDesc: 'Complete levering en aansluiting van uw CV-installatie, inclusief btw en garantie.',
+    description: 'Nette plaatsing of vervanging van uw centrale verwarming met veilige aansluiting en inbedrijfstelling door ervaren monteurs.',
+    highlights: ['Centrale Verwarming', 'Incl. aansluiting', 'Incl. btw & garantie'],
     specs: [
-      ['Dienst', 'CV Installatie (levering & aansluiting)'],
-      ['Toepassing', 'Woningen en bedrijfspanden'],
-      ['Inbegrepen', 'Installatie en aansluiting van CV-ketel'],
-      ['Prijsindicatie', 'Vanaf € 2.000,- inclusief btw'],
+      ['Dienst', 'CV Installatie'],
+      ['Inbegrepen', 'Levering, installatie en aansluiting'],
+      ['Prijsindicatie', 'Vanaf € 2.000,- incl. btw'],
       ['Garantie', 'Inclusief btw en garantie']
     ]
   },
   {
     id: 'koeltechniek-zakelijk',
-    name: 'Koeltechniek Systeem Zakelijk',
+    name: 'Koeltechniek Zakelijk',
     category: 'Koeltechniek',
     brand: 'Daikin / Mitsubishi',
     price: 2450,
     priceLabel: 'Vanaf € 2.450,-',
-    badge: 'Zakelijk & B2B',
     featured: false,
     popularity: 85,
     rating: 5,
@@ -143,28 +121,23 @@ window.AH_PRODUCTS = [
       './assets/coolair-prod-3.webp',
       './assets/coolair-service-1.webp'
     ],
-    shortDesc: 'Professionele koelinstallatie voor bedrijven, kantoren en professionele ruimtes, volledig STEK-gecertificeerd.',
-    description: 'Voor winkels, kantoren en professionele ruimtes levert en monteert AH Company betrouwbare koelsystemen op maat. Inclusief periodiek onderhoud en snelle reparatieservice.',
-    highlights: [
-      { label: 'Doelgroep', value: 'Bedrijven & Woningen' },
-      { label: 'Normering', value: 'STEK & VCA' },
-      { label: 'Service', value: 'Maatwerk advies' }
-    ],
+    shortDesc: 'Betrouwbare koelsystemen op maat voor bedrijven, winkels en professionele ruimtes.',
+    description: 'Installatie, periodiek onderhoud en snelle service voor zakelijke koelinstallaties, volledig uitgevoerd volgens STEK- en VCA-normen.',
+    highlights: ['Bedrijven & Retail', 'STEK & VCA', 'Maatwerk advies'],
     specs: [
       ['Categorie', 'Koeltechniek'],
-      ['Toepassing', 'Woningen, bedrijven en professionele ruimtes'],
+      ['Toepassing', 'Bedrijven en professionele ruimtes'],
       ['Scope', 'Installatie, onderhoud en reparatie'],
       ['Certificering', 'STEK & VCA Gecertificeerd']
     ]
   },
   {
     id: 'jaarlijks-onderhoud-pakket',
-    name: 'Jaarlijks Onderhoudspakket',
+    name: 'Jaarlijks Onderhoud',
     category: 'Onderhoud',
     brand: 'AH Company Service',
     price: 150,
     priceLabel: 'Vanaf € 150,-',
-    badge: '1x per jaar',
     featured: false,
     popularity: 88,
     rating: 5,
@@ -173,18 +146,13 @@ window.AH_PRODUCTS = [
       './assets/coolair-prod-6.webp',
       './assets/coolair-service-2.webp'
     ],
-    shortDesc: 'Periodiek onderhoud (aanbevolen 1x/jaar): volledige inspectie, reiniging filters/condensors en rendementscontrole.',
-    description: 'Voorkom storingen en behoud een hoog rendement met jaarlijks preventief onderhoud door AH Company. Onze monteur controleert druk, temperatuur en rendement, reinigt filters en condensors en voert kleine afstellingen direct uit.',
-    highlights: [
-      { label: 'Frequentie', value: '1x per jaar' },
-      { label: 'Reiniging', value: 'Filters & Condensors' },
-      { label: 'Controle', value: 'Druk & Rendement' }
-    ],
+    shortDesc: 'Preventieve jaarlijkse inspectie, filterreiniging en rendementscontrole voor optimaal comfort.',
+    description: 'Voorkom storingen en houd het energieverbruik laag. Wij reinigen filters en condensors en controleren druk, temperatuur en rendement.',
+    highlights: ['1x per jaar', 'Filters & Condensors', 'Druk & Rendement'],
     specs: [
       ['Dienst', 'Periodiek Onderhoud'],
-      ['Inspectie', 'Volledige controle van het systeem'],
-      ['Reiniging', 'Filters, condensors en onderdelen'],
-      ['Metingen', 'Druk, temperatuur en rendement'],
+      ['Reiniging', 'Filters en condensors'],
+      ['Controle', 'Druk, temperatuur en rendement'],
       ['Prijsindicatie', 'Vanaf € 150,- inclusief btw']
     ]
   }
